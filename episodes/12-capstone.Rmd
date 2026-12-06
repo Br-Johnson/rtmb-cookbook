@@ -99,6 +99,7 @@ The blanks (`___`) are where you decide something:
 - the model to forecast from (C9).
 
 Replace a blank, run its section, and write the report-card row before you move on.
+The template is an R script, not a Quarto document, so write each row under its section as a comment line that starts with `#`.
 The whole template runs in a few seconds.
 
 ```{r show-template, eval=FALSE}
@@ -485,7 +486,7 @@ These pages help you keep going:
 Your `my-recipes.R` and `upper-pitt-river.qmd` are a template for your next analysis: copy the capstone template, change C1, and work down the rows.
 To share `upper-pitt-river.qmd` as a report, render it (Ctrl+Shift+K; Cmd+Shift+K on a Mac): the result is one file with the code, the output, the plots and the report card.
 Rendering starts a new R session, so first add a chunk at the top that loads the packages, the recipe box and the data, as the first lines of the capstone template do.
-The capstone template is an R script; to keep your capstone as a Quarto document too, put each section into a code chunk and write each row as a row line.
+To keep your capstone as a Quarto document too, put each section of the template into a code chunk and write each row as a row line, without the `#`.
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: instructor
 

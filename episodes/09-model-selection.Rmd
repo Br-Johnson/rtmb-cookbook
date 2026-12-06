@@ -499,7 +499,8 @@ A difference of 6.2 is between 2 and 10, so we favour the random walk and check 
 Unlike Stellako, NPGO helps here: it lowers AIC by 5.6 against the Ricker, and its effect, 0.28 (95% confidence interval 0.09 to 0.48), excludes zero.
 AIC cannot tell us whether the random walk also forecasts better (row 8)."
 
-In `upper-pitt-river.qmd`, add this chunk as it is: it refits `ricker_pitt` and `walk_pitt` inside `models_pitt`, the named list that the capstone template uses too, and the two row lines go under it, with an empty line between them.
+In `upper-pitt-river.qmd`, add this chunk: it refits `ricker_pitt` and `walk_pitt` inside `models_pitt`, the named list that the capstone template uses too, and the two row lines go under it, with an empty line between them.
+Above its first line, put the lines of the covariate recipe that make `npgo` and `npgo_by_brood` (from `npgo <- read.csv(` to `select(brood_year, npgo)`), so that the document still runs when those two objects are not in your workspace.
 
 :::::::::::::::::::::::::
 
