@@ -1,7 +1,7 @@
 ---
 title: "Estimates, Intervals and Derived Quantities"
 teaching: 30
-exercises: 20
+exercises: 23
 ---
 
 :::::::::::::::::::::::::::::::::::::::: questions
@@ -458,7 +458,7 @@ Both shares come from the years the model was fitted to, so they describe the fi
 
 :::::::::::::::::::::::::::::::::::::::: callout
 
-### Explore: Both Bands at Any Level (optional)
+### Explore: Both Bands at Any Level (optional, 3 minutes)
 
 Challenge 3 compared the two kinds of band at one level, 95%.
 `explore_bands()` in [explore.R](files/explore.R) draws both bands and puts their level on a slider.

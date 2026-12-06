@@ -1,7 +1,7 @@
 ---
 title: "Writing a Model as a Likelihood"
 teaching: 30
-exercises: 25
+exercises: 28
 ---
 
 :::::::::::::::::::::::::::::::::::::::: questions
@@ -324,13 +324,13 @@ Fitting ([Episode 4](04-fit-and-check.Rmd)) searches for the least surprising va
 Misconception to listen for: "the likelihood is the probability that the parameters are right".
 Answer: "it scores the data, given the parameters".
 If most learners chose B or C in Challenge 1, point at the plot: the score adds up one surprise per point, and a curve far from many points is very surprised by them.
-The Explore box below is optional and has no time in the schedule: show it for a minute if you are ahead, or point to it for the break.
+The Explore box below has 3 minutes in the schedule: learners run the two lines and move the sliders while you walk around. It is the first piece to cut when you are behind: point to it for the break.
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
 
 :::::::::::::::::::::::::::::::::::::::: callout
 
-### Explore: Move the Curve Yourself (optional)
+### Explore: Move the Curve Yourself (optional, 3 minutes)
 
 The script [explore.R](files/explore.R) draws the same plot with one slider for each parameter.
 It needs the plotly package and the file `files/explore.R` (see [Setup](../learners/setup.md)).

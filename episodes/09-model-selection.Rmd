@@ -1,7 +1,7 @@
 ---
 title: "Comparing Models with AIC"
 teaching: 35
-exercises: 30
+exercises: 33
 ---
 
 :::::::::::::::::::::::::::::::::::::::: questions
@@ -88,7 +88,7 @@ With a penalty of 2 per parameter, an extra parameter lowers AIC only if it lowe
 
 :::::::::::::::::::::::::::::::::::::::: callout
 
-### Explore: Why AIC Has a Penalty (optional)
+### Explore: Why AIC Has a Penalty (optional, 3 minutes)
 
 `explore_aic()` in [explore.R](files/explore.R) adds columns of random numbers to the Ricker model, one after the other.
 Each column gets its own parameter, and no column knows anything about salmon.

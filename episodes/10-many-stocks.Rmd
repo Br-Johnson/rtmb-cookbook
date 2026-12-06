@@ -1,7 +1,7 @@
 ---
 title: "Many Stocks: Random Effects for Groups"
 teaching: 25
-exercises: 20
+exercises: 23
 ---
 
 :::::::::::::::::::::::::::::::::::::::: questions
@@ -248,7 +248,7 @@ The pooled model weighs each stock's own data against what the other stocks sugg
 
 :::::::::::::::::::::::::::::::::::::::: callout
 
-### Explore: Hold sd_stock at Other Values (optional)
+### Explore: Hold sd_stock at Other Values (optional, 3 minutes)
 
 How far the arrows reach depends on one number: sd_stock, the standard deviation among stocks.
 `explore_shrink()` in [explore.R](files/explore.R) fits the pooled model again with sd_stock held at each value on a slider: eight fits, in about a second.

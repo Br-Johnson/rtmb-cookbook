@@ -1,7 +1,7 @@
 ---
 title: "Fitting a Model and Checking the Fit"
 teaching: 30
-exercises: 25
+exercises: 28
 ---
 
 :::::::::::::::::::::::::::::::::::::::: questions
@@ -83,7 +83,7 @@ A narrow, steep bowl means the data pin the parameters down, and gives small [st
 
 :::::::::::::::::::::::::::::::::::::::: callout
 
-### Explore: Watch the Hiker Walk Downhill (optional)
+### Explore: Watch the Hiker Walk Downhill (optional, 3 minutes)
 
 `explore_valley()` in [explore.R](files/explore.R) draws a map of the valley and stops `nlminb()` after 1 step, after 2 steps and so on, so that you can follow the hiker.
 It needs the plotly package and the file `files/explore.R` (see [Setup](../learners/setup.md)).

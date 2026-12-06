@@ -1,7 +1,7 @@
 ---
 title: "Random Effects: Productivity That Changes over Time"
 teaching: 35
-exercises: 25
+exercises: 28
 ---
 
 :::::::::::::::::::::::::::::::::::::::: questions
@@ -268,7 +268,7 @@ Over many years these small steps add up, which is how Stellako fell from about 
 
 :::::::::::::::::::::::::::::::::::::::: callout
 
-### Explore: Hold sd_walk at Other Values (optional)
+### Explore: Hold sd_walk at Other Values (optional, 3 minutes)
 
 What does the path of productivity look like when sd_walk is smaller or larger than the estimate?
 `explore_walk()` in [explore.R](files/explore.R) fits the model again with sd_walk held at each value on a slider: ten fits, in less than a second for Stellako.
@@ -311,7 +311,7 @@ To describe productivity under the random walk, report it for named years, as in
 
 Make the mistake in Challenge 2 live: type the three lines with `max(dat$year)` and let learners read the error before you explain it.
 The error message does not name the cause, which is why the [Troubleshooting](../learners/troubleshooting.md) page lists it.
-The Explore box above is optional and has no time in the schedule: show it for a minute if you are ahead, or point to it for the break.
+The Explore box above has 3 minutes in the schedule: learners run the two lines and move the sliders while you walk around. It is the first piece to cut when you are behind: point to it for the break.
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
 
