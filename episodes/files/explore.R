@@ -112,9 +112,11 @@ explore_band <- function(p, x, lower, upper, name) {
   plotly::add_lines(p, x = x, y = upper, line = list(width = 0), fill = "tonexty",
                     fillcolor = "rgba(0,0,0,0.12)", hoverinfo = "skip", name = name)
 }
-## A fixed height (so the sliders fit) and no toolbar
+## A fixed height (so the sliders fit) and no toolbar. Under a code chunk, RStudio gives a plot
+## a frame of one shape; knitr$figure = FALSE makes RStudio fit the frame to the plot instead.
 explore_size <- function(p, height) {
   p$height <- height
+  p$sizingPolicy$knitr$figure <- FALSE
   plotly::config(p, displayModeBar = FALSE)
 }
 ## Round numbers for a slider, with equal steps on the log scale
