@@ -20,12 +20,13 @@ The worked example is Fraser River sockeye salmon, explained from scratch; no fi
 | `index.md` | The home page: what the lesson is, who it is for and the prerequisites (the built site adds the Setup page to it) |
 | `episodes/` | The lesson, one R Markdown file per episode |
 | `episodes/data/` | The data learners use: `sockeye.csv` and `npgo.csv` |
-| `episodes/files/` | The scripts learners download: `quick-start.R`, `cookbook.R` (the finished recipe box), `explore.R` (two interactive plots) and `capstone-template.R` |
-| `episodes/fig/` | Static figures used in the episodes (SVG diagrams and PNG screenshots of the interactive plots) |
+| `episodes/files/` | The scripts learners download: `quick-start.R`, `cookbook.R` (the finished recipe box), `explore.R` (six interactive plots) and `capstone-template.R` |
+| `episodes/fig/` | Static figures used in the episodes (SVG diagrams and PNG screenshots of the interactive plots, which a reader without JavaScript sees) |
 | `learners/` | Setup instructions, the Recipe Index, troubleshooting, the glossary and further reading |
 | `instructors/` | Instructor notes and the lesson design record |
 | `profiles/` | Learner profiles: who the lesson is for |
 | `scripts/prepare-data.R` | How the data files were made from the original workshop data (in `scripts/raw/`) |
+| `scripts/explore_live.R` | Puts the interactive plots on the lesson pages, in the optional Explore boxes |
 | `config.yaml` | Lesson settings and episode order |
 | `links.md` | Links shared by every page of the lesson |
 | `CITATION.cff` | How to cite the lesson |
@@ -37,12 +38,12 @@ You need:
 
 - R: a current release is easiest, because CRAN builds ready-made Windows and macOS packages only for the latest and the previous R version; with an older R, RTMB is compiled from source, which needs a C++ compiler (Rtools on Windows, the Xcode command line tools on macOS);
 - [pandoc](https://pandoc.org/installing.html) 2.11.4 or later (RStudio includes it);
-- the Workbench packages and the three packages the lesson uses:
+- the Workbench packages and the four packages the lesson uses (plotly makes the interactive plots of the Explore boxes):
 
 ```r
 install.packages(c("sandpaper", "varnish", "pegboard", "tinkr"),
                  repos = c("https://carpentries.r-universe.dev/", getOption("repos")))
-install.packages(c("RTMB", "dplyr", "ggplot2"))
+install.packages(c("RTMB", "dplyr", "ggplot2", "plotly"))
 ```
 
 On Linux, CRAN packages are compiled from source, which needs C and C++ compilers and the development files of several system libraries.

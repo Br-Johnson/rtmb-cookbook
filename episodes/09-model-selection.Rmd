@@ -86,6 +86,40 @@ Why a penalty?
 An extra parameter lets a model bend closer to the data, so the negative log-likelihood alone would always favour the bigger model.
 With a penalty of 2 per parameter, an extra parameter lowers AIC only if it lowers the negative log-likelihood by more than 1.
 
+:::::::::::::::::::::::::::::::::::::::: callout
+
+### Explore: Why AIC Has a Penalty (optional)
+
+`explore_aic()` in [explore.R](files/explore.R) adds columns of random numbers to the Ricker model, one after the other.
+Each column gets its own parameter, and no column knows anything about salmon.
+A slider sets the penalty for each parameter.
+It needs the plotly package and the file `files/explore.R` (see [Setup](../learners/setup.md)).
+Run these two lines in a new chunk of `stellako.qmd`:
+
+```{r explore-aic, eval=FALSE}
+source("files/explore.R")      # the interactive plots
+explore_aic(dat)
+```
+
+```{r explore-aic-live, echo=FALSE, results='asis'}
+source("files/explore.R"); source("../../scripts/explore_live.R")
+explore_live(explore_aic(dat), "aic", call = "explore_aic(dat)",
+             title = "Interactive plot: the fit and the score of the Ricker model as columns of random numbers are added",
+             alt = "Screenshot of an interactive plot with the title Penalty 2 for each parameter (AIC): the lowest score has 0 columns of noise. The horizontal axis is the number of columns of random numbers in the model, from 0 to 10, and the vertical axis is the change from the Ricker model. A dashed grey line, the fit alone, falls from 0 to about -10. A black line, the score, rises from 0 to about 10. A circle marks the lowest score, at 0 columns. Under the plot, one slider for the penalty has nine positions from 0 to 4 and is at 2.")
+```
+
+The dashed line is the fit alone: 2 × the negative log-likelihood, shown as its change from the Ricker model.
+The black line is the score: the fit plus the penalty for the added parameters.
+Try these:
+
+- Follow the dashed line. It falls with every column, by 10.3 after ten columns: random numbers always make the fit look better.
+- Move the slider to 0. With no penalty, the lowest score belongs to the model with all ten columns of noise.
+- Move the slider up, one position at a time. From a penalty of 1.5, the lowest score belongs to the Ricker model with no noise, and 2 is the penalty of AIC.
+
+For other random numbers, run `explore_aic(dat, seed = 2)`: the fit alone still chooses all ten columns, and AIC still chooses none.
+
+::::::::::::::::::::::::::::::::::::::::::::::::::
+
 ## Recipe: An AIC Table
 
 **Use it when:** you compare two or more models of the same data.

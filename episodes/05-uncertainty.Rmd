@@ -456,6 +456,37 @@ Both shares come from the years the model was fitted to, so they describe the fi
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
+:::::::::::::::::::::::::::::::::::::::: callout
+
+### Explore: Both Bands at Any Level (optional)
+
+Challenge 3 compared the two kinds of band at one level, 95%.
+`explore_bands()` in [explore.R](files/explore.R) draws both bands and puts their level on a slider.
+It needs the plotly package and the file `files/explore.R` (see [Setup](../learners/setup.md)).
+Run these two lines in a new chunk of `stellako.qmd`:
+
+```{r explore-bands, eval=FALSE}
+source("files/explore.R")      # the interactive plots
+explore_bands(ricker)
+```
+
+```{r explore-bands-live, echo=FALSE, results='asis'}
+source("files/explore.R"); source("../../scripts/explore_live.R")
+explore_live(explore_bands(ricker), "bands", call = "explore_bands(ricker)",
+             title = "Interactive plot: the confidence band and the prediction band at the level on the slider",
+             alt = "Screenshot of an interactive plot with the title Level 95%: 24% of the years are in the confidence band, 96% in the prediction band. Stellako recruits against spawners, both in thousands of fish, are grey points. A black Ricker curve rises to about 480 thousand recruits near 120 thousand spawners and then falls slowly. A dark grey band around the curve is narrow where spawners are few and reaches from about 150 to 830 thousand recruits at 250 thousand spawners. A light grey band is much wider, from near 0 to above 2,000 thousand recruits, and almost all of the points are inside it. Under the plot, one slider for the level of both bands has five positions from 50% to 99% and is at 95%.")
+```
+
+The dark band is the confidence band for the curve, and the light band is the prediction band for single years.
+The title shows the share of the 74 years that lie inside each band.
+Try these:
+
+- Read the title at 95%. The confidence band holds 24% of the years and the prediction band holds 96%, the two shares from Challenge 3.
+- Move the slider to 50%, 80%, 90% and 99%. The prediction band holds 59%, 85%, 93% and 99% of the years, close to its level each time.
+- Look at the confidence band at 99%. It holds only 35% of the years, so answer (c) of Challenge 3 cannot work: no level makes a band for the curve hold the single years.
+
+::::::::::::::::::::::::::::::::::::::::::::::::::
+
 :::::::::::::::::::::::::::::::::::::::: challenge
 
 ### Challenge 4: Your Turn: Upper Pitt River, Row 3 (7 minutes)

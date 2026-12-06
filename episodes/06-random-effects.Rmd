@@ -280,12 +280,12 @@ source("files/explore.R")      # the interactive plots
 explore_walk(walk, first_year = min(my_stock$brood_year))
 ```
 
-![
-The plot that `explore_walk()` makes for Stellako, with the slider at the estimate.
-](fig/explore-walk.png){
-alt="Screenshot of an interactive plot with the title sd_walk held at 0.13: negative log-likelihood 85.15 (the lowest). Productivity in recruits per spawner, on a log scale, against brood year from 1948 to 2022. A black line with a grey 95% band starts at about 12, rises to about 16 in 1980, falls to about 4 in 2005 and stays near 4 to 2022. Grey points, one for each brood year, scatter around the line between 0.2 and 42. Under the plot, one slider for sd_walk has ten positions from 0.001 to 1 and is at 0.13."
-width="640px"
-}
+```{r explore-walk-live, echo=FALSE, results='asis'}
+source("files/explore.R"); source("../../scripts/explore_live.R")
+explore_live(explore_walk(walk, first_year = min(my_stock$brood_year)), "walk", call = "explore_walk()",
+             title = "Interactive plot: the path of productivity with sd_walk held at the value on the slider",
+             alt = "Screenshot of an interactive plot with the title sd_walk held at 0.13: negative log-likelihood 85.15 (the lowest). Productivity in recruits per spawner, on a log scale, against brood year from 1948 to 2022. A black line with a grey 95% band starts at about 12, rises to about 16 in 1980, falls to about 4 in 2005 and stays near 4 to 2022. Grey points, one for each brood year, scatter around the line between 0.2 and 42. Under the plot, one slider for sd_walk has ten positions from 0.001 to 1 and is at 0.13.")
+```
 
 Each point is the productivity that one brood year shows by itself: its recruits per spawner with the effect of the number of spawners removed.
 The title shows the negative log-likelihood with sd_walk held at the slider's value.

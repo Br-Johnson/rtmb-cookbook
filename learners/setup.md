@@ -23,7 +23,7 @@ Download these four R scripts into `files/`:
 
 - [the Quick Start script (quick-start.R)](../episodes/files/quick-start.R), the whole Quick Start in one file, if you fall behind;
 - [the finished recipe box (cookbook.R)](../episodes/files/cookbook.R), every function the lesson teaches, used to catch up at the start of each episode;
-- [the interactive plots (explore.R)](../episodes/files/explore.R), two plots with sliders for the optional Explore boxes in Episodes 3 and 6;
+- [the interactive plots (explore.R)](../episodes/files/explore.R), six plots with sliders for the optional Explore boxes in Episodes 3, 4, 5, 6, 9 and 10;
 - [the capstone template (capstone-template.R)](../episodes/files/capstone-template.R), used on Day 2.
 
 Your project folder should then look like this:

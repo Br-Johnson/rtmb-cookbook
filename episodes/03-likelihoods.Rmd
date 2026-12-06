@@ -341,12 +341,12 @@ source("files/explore.R")      # the interactive plots
 explore_ricker(dat)
 ```
 
-![
-The plot that `explore_ricker(dat)` makes, with the sliders at the starting values.
-](fig/explore-ricker.png){
-alt="Screenshot of an interactive plot with the title Negative log-likelihood: 144.60. Stellako recruits against spawners, both in thousands of fish, are grey points. A black Ricker curve rises to about 140 thousand recruits at 55 thousand spawners and then falls. A grey band around the curve reaches about 900 thousand recruits at its highest; 13 of the 74 points lie above the band and 1 lies below it. Under the plot are three sliders: log_alpha at 1.95, S_max at 55 thousand and sigma at 0.95."
-width="520px"
-}
+```{r explore-ricker-live, echo=FALSE, results='asis'}
+source("files/explore.R"); source("../../scripts/explore_live.R")
+explore_live(explore_ricker(dat), "ricker", call = "explore_ricker(dat)", width = 520,
+             title = "Interactive plot: the Ricker curve with one slider for each parameter",
+             alt = "Screenshot of an interactive plot with the title Negative log-likelihood: 144.60. Stellako recruits against spawners, both in thousands of fish, are grey points. A black Ricker curve rises to about 140 thousand recruits at 55 thousand spawners and then falls. A grey band around the curve reaches about 900 thousand recruits at its highest; 13 of the 74 points lie above the band and 1 lies below it. Under the plot are three sliders: log_alpha at 1.95, S_max at 55 thousand and sigma at 0.95.")
+```
 
 In RStudio, the plot appears under the chunk; in Positron, it opens in the Plots or Viewer pane.
 The sliders also work in the rendered document.

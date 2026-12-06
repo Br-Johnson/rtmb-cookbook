@@ -81,6 +81,38 @@ Read it one element at a time:
 `sdreport()` then measures how sharply the ground curves at the bottom.
 A narrow, steep bowl means the data pin the parameters down, and gives small [standard errors](../learners/reference.md#glossary); a wide, shallow bowl gives large ones.
 
+:::::::::::::::::::::::::::::::::::::::: callout
+
+### Explore: Watch the Hiker Walk Downhill (optional)
+
+`explore_valley()` in [explore.R](files/explore.R) draws a map of the valley and stops `nlminb()` after 1 step, after 2 steps and so on, so that you can follow the hiker.
+It needs the plotly package and the file `files/explore.R` (see [Setup](../learners/setup.md)).
+Run these two lines in a new chunk of `stellako.qmd`:
+
+```{r explore-valley, eval=FALSE}
+source("files/explore.R")      # the interactive plots
+explore_valley(dat)
+```
+
+```{r explore-valley-live, echo=FALSE, results='asis'}
+source("files/explore.R"); source("../../scripts/explore_live.R")
+explore_live(explore_valley(dat), "valley", call = "explore_valley(dat)",
+             title = "Interactive plot: the path of nlminb() on a map of the negative log-likelihood",
+             alt = "Screenshot of an interactive plot with the title Step 0 of 14: negative log-likelihood 144.83. The axes are log_alpha, from 1.6 to 2.7, and log_Smax, from 3.7 to 5.2. Grey lines of equal score, 3 apart, curve around a cross at log_alpha 2.38 and log_Smax 4.81, the lowest spot. A large black dot, the optimiser, is at the starting values in the lower left, log_alpha 1.94 and log_Smax 4.00, about 16 lines from the cross. Under the plot, one slider has 15 positions, from step 0 to step 14, and is at 0.")
+```
+
+Each grey line joins spots with the same score, as a contour line on a hiking map joins spots with the same height, and the cross marks the lowest spot.
+The model has three parameters and the map has two axes, so at each spot the map uses the sigma that fits best there.
+The title shows the score at the hiker's position.
+To start the hiker in another place, give the function other starting values: `explore_valley(dat, start = list(log_alpha = 3, log_Smax = 6, log_sigma = 0))` takes another path to the same lowest spot.
+Try these:
+
+- Move the slider to step 1. One step crosses most of the map, and the score falls from 144.83 to 115.67.
+- Move it to step 2. The dot hardly moves, but the score falls to 97.22: this step changes sigma, the parameter that the map does not show.
+- Move through steps 3 to 14. The steps get shorter and the score changes only from 96.90 to 96.13: near the bottom the ground is almost level, which is where `nlminb()` stops.
+
+::::::::::::::::::::::::::::::::::::::::::::::::::
+
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: instructor
 
 In a workshop, skip the optional spoilers "How RTMB Gets Exact Slopes" (below) and "Why Restart Once?"; learners can read them later.
