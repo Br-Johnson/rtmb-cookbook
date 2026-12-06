@@ -89,6 +89,7 @@ Write the units every time you report a number: "122 thousand spawners", not "12
 
 Before the first chunk, check that every learner has a project with `data/` and `files/` folders and three empty files: the R script `my-recipes.R` and the Quarto documents `stellako.qmd` and `upper-pitt-river.qmd`.
 Before Challenge 2, show one code chunk in a Quarto document: in RStudio, the output and the plots appear under the chunk; in Positron, they go to the Console and Plots panes.
+Learners then type the first chunk of `upper-pitt-river.qmd`: check that `source("files/cookbook.R")` runs without an error for everyone, because it fails when the file is not in `files/`.
 Show where the code handout is (`files/code-handout.R` on the lesson website): it collects the recipe code of every episode.
 Keep this episode to 25 minutes and do not introduce models yet; the Quick Start does that next.
 
@@ -303,6 +304,19 @@ Row 1 (data): the text of one report-card row.
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
+Make this the first chunk of `upper-pitt-river.qmd`, and run it:
+
+```{r first-chunk, eval=FALSE}
+library(RTMB)
+library(dplyr)
+library(ggplot2)
+source("files/cookbook.R")        # the finished recipe box
+sockeye <- read.csv("data/sockeye.csv")
+```
+
+It loads the packages, the data and `files/cookbook.R`, the finished recipe box from [Setup](../learners/setup.md), which holds every function the lesson teaches.
+With this chunk first, the document runs from the top in a new R session: "run all the chunks" brings back every object after you restart R, and you can render the document as a report.
+
 :::::::::::::::::::::::::::::::::::::::: challenge
 
 ### Challenge 2: Your Turn: Upper Pitt River, Row 1 (7 minutes)
@@ -312,7 +326,7 @@ Call its data frame `pitt`, so that `my_stock` stays Stellako.
 Describe in one sentence how log(R/S) changed after 2000.
 
 Then start your report card.
-In `upper-pitt-river.qmd`, put the code you ran into a code chunk, then write row 1 under the chunk as a row line: the first and last brood year, the number of years, and the range of spawners with units.
+In `upper-pitt-river.qmd`, put the code you ran into a new code chunk below the first chunk, then write row 1 under the new chunk as a row line: the first and last brood year, the number of years, and the range of spawners with units.
 
 :::::::::::::::::::::::: hint
 

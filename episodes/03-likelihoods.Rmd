@@ -30,17 +30,17 @@ This episode opens steps 1 and 2 of the [Quick Start](02-quick-start.Rmd): the d
 
 From here on, keep two Quarto documents of your own beside `my-recipes.R`.
 Type the Stellako code into `stellako.qmd` and add each recipe's lines to it as you go, in a new code chunk for each recipe, so that the document grows with the lesson.
-Put your "Your Turn" work into `upper-pitt-river.qmd`, which you opened in the Introduction.
-The functions you write go into `my-recipes.R`, and the Starting Point chunk below is only for anyone who starts here or restarts R.
+Put your "Your Turn" work into `upper-pitt-river.qmd`, which you started in the Introduction.
+The functions you write go into `my-recipes.R`.
 
 :::::::::::::::::::::::::::::::::::::::: prereq
 
-### Run This Only If You Are Starting Here
+### The First Chunk of stellako.qmd
 
-If you have followed along in `stellako.qmd`, you already have these objects: skip this chunk.
-If you are starting here or have restarted R, run this chunk first.
+Make this the first chunk of `stellako.qmd`, and run it: every later chunk needs the packages and the data that it loads.
+If you restart R, run it again first.
 It needs `data/sockeye.csv` in your project (see [Setup](../learners/setup.md)).
-This episode writes the first recipes of your recipe box, so it does not load `files/cookbook.R`.
+This episode writes the first recipes of your recipe box, so the chunk does not load `files/cookbook.R`.
 
 ```{r starting-point, message=FALSE}
 library(RTMB)

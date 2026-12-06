@@ -485,7 +485,7 @@ These pages help you keep going:
 
 Your `my-recipes.R` and `upper-pitt-river.qmd` are a template for your next analysis: copy the capstone template, change C1, and work down the rows.
 To share `upper-pitt-river.qmd` as a report, render it (Ctrl+Shift+K; Cmd+Shift+K on a Mac): the result is one file with the code, the output, the plots and the report card.
-Rendering starts a new R session, so first add a chunk at the top that loads the packages, the recipe box and the data, as the first lines of the capstone template do.
+Rendering starts a new R session and runs the document from the top, which is why its first chunk loads the packages, the recipe box and the data.
 To keep your capstone as a Quarto document too, put each section of the template into a code chunk and write each row as a row line, without the `#`.
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: instructor
