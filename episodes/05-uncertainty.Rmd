@@ -32,7 +32,7 @@ This episode opens step 5 of the [Quick Start](02-quick-start.Rmd): estimates wi
 
 ### Run This Only If You Are Starting Here
 
-If you have followed along in `stellako.R`, you already have these objects: skip this chunk.
+If you have followed along in `stellako.qmd`, you already have these objects: skip this chunk.
 If you are starting here or have restarted R, run this chunk first.
 It needs `data/sockeye.csv` and `files/cookbook.R` in your project (see [Setup](../learners/setup.md)).
 
@@ -251,7 +251,7 @@ Put up a green sticky note when your table has a row named `Rmax`.
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: instructor
 
-Copy `nll_ricker` in your script, rename it and add the two lines, saying aloud that each derived quantity goes into a copy of the function with a new name, so the original stays unchanged.
+Copy `nll_ricker` in your file, rename it and add the two lines, saying aloud that each derived quantity goes into a copy of the function with a new name, so the original stays unchanged.
 In Challenge 2, watch for `log(alpha)`: the function has no object called `alpha`, but ggplot2 has a function `alpha()`, so R stops with `non-numeric argument to mathematical function` (`sigma` gives the same error); inside the function, use the names in `par`, such as `log_alpha`.
 If you are behind, cut Challenge 2 (third on the list of cuts in the instructor notes) and tell learners that its solution is on the page.
 Then ask a 1-minute question instead: to report S_rep with an interval that stays above zero, which two lines do you add, and what must the new quantity's name start with?
@@ -460,12 +460,12 @@ Both shares come from the years the model was fitted to, so they describe the fi
 
 ### Challenge 4: Your Turn: Upper Pitt River, Row 3 (7 minutes)
 
-Make the interval table for the Upper Pitt River Ricker model, `ricker_pitt`, and write two sentences for row 3 of your report card, with units, as a comment under the code in `upper-pitt-river.R`.
+Make the interval table for the Upper Pitt River Ricker model, `ricker_pitt`, and write two sentences for row 3 of your report card, with units, as a row line under the code chunk in `upper-pitt-river.qmd`.
 
 :::::::::::::::::::::::: hint
 
-`ricker_pitt` is in `upper-pitt-river.R` from Episode 4 (Challenge 4); if it is not in your workspace, run the script from the top.
-Without the script, fit it again with these three lines:
+`ricker_pitt` is in `upper-pitt-river.qmd` from Episode 4 (Challenge 4); if it is not in your workspace, run all its chunks.
+Without the document, fit it again with these three lines:
 
 - `pitt <- filter(sockeye, stock == "Upper Pitt River")`
 - `dat_pitt <- make_dat(pitt, S_new = mean(tail(pitt$spawners, 4)))`, where `S_new` is the average spawner count of the last four brood years
@@ -489,7 +489,7 @@ Recruitment peaks at about 20 thousand spawners (95% CI 15 to 28 thousand), well
 
 Like Stellako's S_max, this S_max lies inside the observed spawner counts, so it is not an extrapolation (Stellako's S_rep in Challenge 2 was).
 
-In `upper-pitt-river.R`, add the `ci_table(ricker_pitt)` line, then the row comment `# Row 3 (estimates): alpha 8.9 recruits per spawner when spawners are few (95% CI 6.5 to 12); S_max 20 thousand spawners (95% CI 15 to 28 thousand), inside the observed 2 to 75 thousand.`
+In `upper-pitt-river.qmd`, add the `ci_table(ricker_pitt)` line in a new chunk, then the row line `Row 3 (estimates): alpha 8.9 recruits per spawner when spawners are few (95% CI 6.5 to 12); S_max 20 thousand spawners (95% CI 15 to 28 thousand), inside the observed 2 to 75 thousand.`
 
 :::::::::::::::::::::::::
 

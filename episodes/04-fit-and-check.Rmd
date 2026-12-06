@@ -31,7 +31,7 @@ This episode opens steps 3 and 4 of the [Quick Start](02-quick-start.Rmd): fitti
 
 ### Run This Only If You Are Starting Here
 
-If you have followed along in `stellako.R`, you already have these objects: skip this chunk.
+If you have followed along in `stellako.qmd`, you already have these objects: skip this chunk.
 If you are starting here or have restarted R, run this chunk first.
 It needs `data/sockeye.csv` and `files/cookbook.R` in your project (see [Setup](../learners/setup.md)).
 
@@ -596,12 +596,12 @@ All four checks are TRUE, and the estimates are the Ricker's: 2.38, 4.81 and -0.
 
 Fit the Ricker model to Upper Pitt River with `fit_model()`.
 Use the names `pitt`, `dat_pitt` and `ricker_pitt`, so that the Stellako objects stay as they are.
-Add the code to `upper-pitt-river.R` and record its checks in row 2 of your report card, as a comment line under it.
+Add the code to `upper-pitt-river.qmd` in a new chunk and record its checks in row 2 of your report card, as a row line under the chunk.
 Put up a green sticky note when `ricker_pitt$checks` shows four TRUE.
 
 :::::::::::::::::::::::: hint
 
-`pitt` and `dat_pitt` are in `upper-pitt-river.R` from Episode 3 (Challenge 5); if they are not in your workspace, run the script from the top.
+`pitt` and `dat_pitt` are in `upper-pitt-river.qmd` from Episode 3 (Challenge 5); if they are not in your workspace, run all its chunks.
 Then copy the line that fitted `ricker` above, `ricker <- fit_model(nll_ricker, start_ricker(dat), dat)`, and change `ricker` to `ricker_pitt` and each `dat` to `dat_pitt`.
 
 :::::::::::::::::::::::::
@@ -618,7 +618,7 @@ ricker_pitt$checks
 All four checks are TRUE, so the fit can be used.
 
 Row 2: "Ricker: all four checks TRUE." (Other models are added in Episodes 6 and 9.)
-In `upper-pitt-river.R`, add the two `ricker_pitt` lines (the first two lines of the chunk are already there from Episode 3), then the row comment `# Row 2 (fits usable): Ricker: all four checks TRUE.`
+In `upper-pitt-river.qmd`, add the two `ricker_pitt` lines in a new chunk (the first two lines of the solution are already there from Episode 3), then the row line `Row 2 (fits usable): Ricker: all four checks TRUE.`
 
 :::::::::::::::::::::::::
 

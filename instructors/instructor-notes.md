@@ -241,10 +241,10 @@ Table: Misconceptions, the evidence to re-teach with, and where the lesson targe
 Say these out loud when they first come up; experienced R users do them without thinking.
 
 - Work in a project, and use relative paths such as `data/sockeye.csv`.
-- Keep code in a script, not in the console, so you can rerun it.
+- Keep code in a script or a Quarto document, not in the console, so you can rerun it.
 - Read an error message from the bottom up, then find it on the [Troubleshooting](../learners/troubleshooting.md) page.
 - Call `set.seed()` before anything that simulates, so the numbers can be reproduced.
-- Save `upper-pitt-river.R` as you go: each "Your Turn" challenge adds its code and its row comment as soon as it runs, and by Episode 11 the script runs the stock from the data to a tested forecast.
+- Save `upper-pitt-river.qmd` as you go: each "Your Turn" challenge adds its code chunk and its row line as soon as it runs, and by Episode 11 the document runs the stock from the data to a tested forecast.
 - Use new object names in your own experiments (`ricker_test`, not `ricker`), so you do not overwrite the demonstration objects that later steps use.
 
 ## Answer Keys
