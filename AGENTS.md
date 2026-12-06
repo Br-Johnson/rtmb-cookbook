@@ -1,4 +1,6 @@
-# rtmb-cookbook
+---
+title: rtmb-cookbook
+---
 
 A Data Carpentry-style Carpentries Workbench (sandpaper) lesson that teaches RTMB with stock-recruit models for Fraser River sockeye salmon. It is built from the PSC RTMB workshop.
 
