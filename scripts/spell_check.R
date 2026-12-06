@@ -12,7 +12,7 @@ dict <- hunspell::dictionary("en_GB")
 ignore <- c("Ricker", "Beverton", "Holt", "RTMB", "TMB", "NPGO", "Stellako", "Pitt", "Birkenhead",
             "Bowron", "Chilko", "Cultus", "Fennel", "Quesnel", "Raft", "Seymour", "Shuswap",
             "Stuart", "Nadina", "Portage", "Weaver", "Harrison", "AIC", "QQ", "CI", "PI", "MSY",
-            "logRS", "dplyr", "ggplot", "rmarkdown", "RStudio", "Positron", "CRAN", "Posit", "Fraser",
+            "logRS", "dplyr", "ggplot", "rmarkdown", "plotly", "RStudio", "Positron", "CRAN", "Posit", "Fraser",
             "sockeye", "Sockeye", "hindcast", "Hindcast", "hindcasts", "glmmTMB", "tmbstan",
             "lme", "Wald", "Laplace", "Hessian", "Akaike", "Parsons", "MakeADFun", "nlminb",
             "sdreport", "ADREPORT", "OBS", "getAll", "Smax", "Shalf", "Srep", "Rmax", "Smsy",

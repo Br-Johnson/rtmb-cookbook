@@ -20,8 +20,8 @@ The worked example is Fraser River sockeye salmon, explained from scratch; no fi
 | `index.md` | The home page: what the lesson is, who it is for and the prerequisites (the built site adds the Setup page to it) |
 | `episodes/` | The lesson, one R Markdown file per episode |
 | `episodes/data/` | The data learners use: `sockeye.csv` and `npgo.csv` |
-| `episodes/files/` | The scripts learners download: `quick-start.R`, `cookbook.R` (the finished recipe box) and `capstone-template.R` |
-| `episodes/fig/` | Static figures (SVG) used in the episodes |
+| `episodes/files/` | The scripts learners download: `quick-start.R`, `cookbook.R` (the finished recipe box), `explore.R` (two interactive plots) and `capstone-template.R` |
+| `episodes/fig/` | Static figures used in the episodes (SVG diagrams and PNG screenshots of the interactive plots) |
 | `learners/` | Setup instructions, the Recipe Index, troubleshooting, the glossary and further reading |
 | `instructors/` | Instructor notes and the lesson design record |
 | `profiles/` | Learner profiles: who the lesson is for |

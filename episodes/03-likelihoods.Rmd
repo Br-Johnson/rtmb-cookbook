@@ -324,8 +324,40 @@ Fitting ([Episode 4](04-fit-and-check.Rmd)) searches for the least surprising va
 Misconception to listen for: "the likelihood is the probability that the parameters are right".
 Answer: "it scores the data, given the parameters".
 If most learners chose B or C in Challenge 1, point at the plot: the score adds up one surprise per point, and a curve far from many points is very surprised by them.
+The Explore box below is optional and has no time in the schedule: show it for a minute if you are ahead, or point to it for the break.
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+:::::::::::::::::::::::::::::::::::::::: callout
+
+### Explore: Move the Curve Yourself (optional)
+
+The script [explore.R](files/explore.R) draws the same plot with one slider for each parameter.
+It needs the plotly package and the file `files/explore.R` (see [Setup](../learners/setup.md)).
+Run these two lines in a new chunk of `stellako.qmd`:
+
+```{r explore-ricker, eval=FALSE}
+source("files/explore.R")      # the interactive plots
+explore_ricker(dat)
+```
+
+![
+The plot that `explore_ricker(dat)` makes, with the sliders at the starting values.
+](fig/explore-ricker.png){
+alt="Screenshot of an interactive plot with the title Negative log-likelihood: 144.60. Stellako recruits against spawners, both in thousands of fish, are grey points. A black Ricker curve rises to about 140 thousand recruits at 55 thousand spawners and then falls. A grey band around the curve reaches about 900 thousand recruits at its highest; 13 of the 74 points lie above the band and 1 lies below it. Under the plot are three sliders: log_alpha at 1.95, S_max at 55 thousand and sigma at 0.95."
+width="520px"
+}
+
+In RStudio, the plot appears under the chunk; in Positron, it opens in the Plots or Viewer pane.
+The sliders also work in the rendered document.
+The title shows the negative log-likelihood of the values on the sliders, and the grey band is where the model expects 95% of the years.
+Try these:
+
+- Set the sliders to Guess A (log_alpha 2.4, S_max 120, sigma 0.9). The title reads 96.15, the score that `obj$fn(guess_A)` gave.
+- From Guess A, move only sigma. At 0.3 the band is narrow, 31 of the 74 points are outside it, and the score is 302.44. At 2 every point is inside the band, but the score is 126.57: a model that expects almost anything expects no single value very much.
+- Try to get a lower score than Guess A. No slider position scores below 96.15, and the best values that fitting finds in [Episode 4](04-fit-and-check.Rmd) score 96.13.
+
+::::::::::::::::::::::::::::::::::::::::::::::::::
 
 :::::::::::::::::::::::::::::::::::::::: callout
 
