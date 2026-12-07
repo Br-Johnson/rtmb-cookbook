@@ -1,7 +1,7 @@
 ---
 title: "Random Effects: Productivity That Changes over Time"
 teaching: 35
-exercises: 25
+exercises: 28
 ---
 
 :::::::::::::::::::::::::::::::::::::::: questions
@@ -32,7 +32,7 @@ This episode opens step 7 of the [Quick Start](02-quick-start.Rmd): a random eff
 
 ### Run This Only If You Are Starting Here
 
-If you have followed along in `stellako.R`, you already have these objects: skip this chunk.
+If you have followed along in `stellako.qmd`, you already have these objects: skip this chunk.
 If you are starting here or have restarted R, run this chunk first.
 It needs `data/sockeye.csv` and `files/cookbook.R` in your project (see [Setup](../learners/setup.md)).
 
@@ -266,6 +266,37 @@ sd_walk is 0.13 on the [log scale](../learners/reference.md#glossary).
 This means productivity typically changes by about 13% from one year to the next (95% CI about 7% to 25%).
 Over many years these small steps add up, which is how Stellako fell from about 15 to about 4 recruits per spawner.
 
+:::::::::::::::::::::::::::::::::::::::: callout
+
+### Explore: Hold sd_walk at Other Values (optional, 3 minutes)
+
+What does the path of productivity look like when sd_walk is smaller or larger than the estimate?
+`explore_walk()` in [explore.R](files/explore.R) fits the model again with sd_walk held at each value on a slider: ten fits, in less than a second for Stellako.
+It needs the plotly package and the file `files/explore.R` (see [Setup](../learners/setup.md)).
+Run these two lines in a new chunk of `stellako.qmd`:
+
+```{r explore-walk, eval=FALSE}
+source("files/explore.R")      # the interactive plots
+explore_walk(walk, first_year = min(my_stock$brood_year))
+```
+
+```{r explore-walk-live, echo=FALSE, results='asis'}
+source("files/explore.R"); source("../../scripts/explore_live.R")
+explore_live(explore_walk(walk, first_year = min(my_stock$brood_year)), "walk", call = "explore_walk()",
+             title = "Interactive plot: the path of productivity with sd_walk held at the value on the slider",
+             alt = "Screenshot of an interactive plot with the title sd_walk held at 0.13: negative log-likelihood 85.15 (the lowest). Productivity in recruits per spawner, on a log scale, against brood year from 1948 to 2022. A black line with a grey 95% band starts at about 12, rises to about 16 in 1980, falls to about 4 in 2005 and stays near 4 to 2022. Grey points, one for each brood year, scatter around the line between 0.2 and 42. Under the plot, one slider for sd_walk has ten positions from 0.001 to 1 and is at 0.13.")
+```
+
+Each point is the productivity that one brood year shows by itself: its recruits per spawner with the effect of the number of spawners removed.
+The title shows the negative log-likelihood with sd_walk held at the slider's value.
+Try these:
+
+- Move the slider to 0.001. The path is flat at 10.8 recruits per spawner and the score is 96.12: with no steps allowed, the random walk is the Ricker model (96.13).
+- Move it to 1. The path now follows the single years, from 0.4 to 31 recruits per spawner, and the score is 104.39: the model reads noise as change.
+- Find the lowest score. It is 85.15 at 0.13, the estimate: fitting sd_walk is how the data decide how much the path can bend.
+
+::::::::::::::::::::::::::::::::::::::::::::::::::
+
 :::::::::::::::::::::::::::::::::::::::: caution
 
 ### log_alpha Changes Meaning
@@ -280,6 +311,7 @@ To describe productivity under the random walk, report it for named years, as in
 
 Make the mistake in Challenge 2 live: type the three lines with `max(dat$year)` and let learners read the error before you explain it.
 The error message does not name the cause, which is why the [Troubleshooting](../learners/troubleshooting.md) page lists it.
+The Explore box above has 3 minutes in the schedule: learners run the two lines and move the sliders while you walk around. It is the first piece to cut when you are behind: point to it for the break.
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
 
@@ -332,12 +364,12 @@ The fix is to use `start_walk(dat)`, which already makes `max(dat$year) + 1` val
 ### Challenge 3: Your Turn: Upper Pitt River, Row 4 (10 minutes)
 
 Fit the random walk to Upper Pitt River.
-Add the code to `upper-pitt-river.R`, and record its checks in row 2 of your report card.
+Add the code to `upper-pitt-river.qmd` in a new chunk, and record its checks in row 2 of your report card.
 In row 4, write sd_walk in words, and productivity in 1948, 1965, 1980, 2000 and 2021.
 
 :::::::::::::::::::::::: hint
 
-`pitt` and `dat_pitt` are in `upper-pitt-river.R` from Episode 3; if they are not in your workspace, run the script from the top.
+`pitt` and `dat_pitt` are in `upper-pitt-river.qmd` from Episode 3; if they are not in your workspace, run all its chunks.
 Then copy the three lines that fitted `walk` and the plot recipe, and change `dat` to `dat_pitt`, `walk` to `walk_pitt`, `prod` to `prod_pitt` and `my_stock` to `pitt`.
 Leave out the dashed line.
 
@@ -369,7 +401,7 @@ Row 2: "Random walk: all four checks TRUE."
 Row 4: "sd_walk is 0.33 (95% CI 0.14 to 0.78): productivity typically changes by about a third from year to year.
 In recruits per spawner, it was 10.4 in 1948, rose to 16.3 in 1965, fell to 4.7 in 1980, rose again to 10.9 in 2000, and has been at its lowest since about 2012: 2.9 in 2021 (95% CI 1.3 to 6.6)."
 
-In `upper-pitt-river.R`, add the lines from `walk_pitt <- fit_model(` on (the first two lines are already there), then the two row comments.
+In `upper-pitt-river.qmd`, add the lines from `walk_pitt <- fit_model(` on in a new chunk (the first two lines are already there), then the two row lines, with an empty line between them.
 
 :::::::::::::::::::::::::
 

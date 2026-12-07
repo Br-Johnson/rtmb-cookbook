@@ -1,7 +1,7 @@
 ---
 title: "Writing a Model as a Likelihood"
 teaching: 30
-exercises: 25
+exercises: 28
 ---
 
 :::::::::::::::::::::::::::::::::::::::: questions
@@ -28,19 +28,19 @@ knitr::opts_chunk$set(fig.width = 7, fig.height = 4, dpi = 150)
 
 This episode opens steps 1 and 2 of the [Quick Start](02-quick-start.Rmd): the data list and the model.
 
-From here on, keep two scripts of your own beside `my-recipes.R`.
-Type the Stellako code into `stellako.R` and add each recipe's lines to it as you go, so that the script grows with the lesson.
-Put your "Your Turn" work into `upper-pitt-river.R`, which you opened in the Introduction.
-The functions you write go into `my-recipes.R`, and the Starting Point chunk below is only for anyone who starts here or restarts R.
+From here on, keep two Quarto documents of your own beside `my-recipes.R`.
+Type the Stellako code into `stellako.qmd` and add each recipe's lines to it as you go, in a new code chunk for each recipe, so that the document grows with the lesson.
+Put your "Your Turn" work into `upper-pitt-river.qmd`, which you started in the Introduction.
+The functions you write go into `my-recipes.R`.
 
 :::::::::::::::::::::::::::::::::::::::: prereq
 
-### Run This Only If You Are Starting Here
+### The First Chunk of stellako.qmd
 
-If you have followed along in `stellako.R`, you already have these objects: skip this chunk.
-If you are starting here or have restarted R, run this chunk first.
+Make this the first chunk of `stellako.qmd`, and run it: every later chunk needs the packages and the data that it loads.
+If you restart R, run it again first.
 It needs `data/sockeye.csv` in your project (see [Setup](../learners/setup.md)).
-This episode writes the first recipes of your recipe box, so it does not load `files/cookbook.R`.
+This episode writes the first recipes of your recipe box, so the chunk does not load `files/cookbook.R`.
 
 ```{r starting-point, message=FALSE}
 library(RTMB)
@@ -324,8 +324,40 @@ Fitting ([Episode 4](04-fit-and-check.Rmd)) searches for the least surprising va
 Misconception to listen for: "the likelihood is the probability that the parameters are right".
 Answer: "it scores the data, given the parameters".
 If most learners chose B or C in Challenge 1, point at the plot: the score adds up one surprise per point, and a curve far from many points is very surprised by them.
+The Explore box below has 3 minutes in the schedule: learners run the two lines and move the sliders while you walk around. It is the first piece to cut when you are behind: point to it for the break.
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+:::::::::::::::::::::::::::::::::::::::: callout
+
+### Explore: Move the Curve Yourself (optional, 3 minutes)
+
+The script [explore.R](files/explore.R) draws the same plot with one slider for each parameter.
+It needs the plotly package and the file `files/explore.R` (see [Setup](../learners/setup.md)).
+Run these two lines in a new chunk of `stellako.qmd`:
+
+```{r explore-ricker, eval=FALSE}
+source("files/explore.R")      # the interactive plots
+explore_ricker(dat)
+```
+
+```{r explore-ricker-live, echo=FALSE, results='asis'}
+source("files/explore.R"); source("../../scripts/explore_live.R")
+explore_live(explore_ricker(dat), "ricker", call = "explore_ricker(dat)", width = 520,
+             title = "Interactive plot: the Ricker curve with one slider for each parameter",
+             alt = "Screenshot of an interactive plot with the title Negative log-likelihood: 144.60. Stellako recruits against spawners, both in thousands of fish, are grey points. A black Ricker curve rises to about 140 thousand recruits at 55 thousand spawners and then falls. A grey band around the curve reaches about 900 thousand recruits at its highest; 13 of the 74 points lie above the band and 1 lies below it. Under the plot are three sliders: log_alpha at 1.95, S_max at 55 thousand and sigma at 0.95.")
+```
+
+In RStudio, the plot appears under the chunk; in Positron, it opens in the Plots or Viewer pane.
+The sliders also work in the rendered document.
+The title shows the negative log-likelihood of the values on the sliders, and the grey band is where the model expects 95% of the years.
+Try these:
+
+- Set the sliders to Guess A (log_alpha 2.4, S_max 120, sigma 0.9). The title reads 96.15, the score that `obj$fn(guess_A)` gave.
+- From Guess A, move only sigma. At 0.3 the band is narrow, 31 of the 74 points are outside it, and the score is 302.44. At 2 every point is inside the band, but the score is 126.57: a model that expects almost anything expects no single value very much.
+- Try to get a lower score than Guess A. No slider position scores below 96.15, and the best values that fitting finds in [Episode 4](04-fit-and-check.Rmd) score 96.13.
+
+::::::::::::::::::::::::::::::::::::::::::::::::::
 
 :::::::::::::::::::::::::::::::::::::::: callout
 
@@ -513,7 +545,7 @@ If answers are spread out, go back to the starting values: `log_sigma` is -0.027
 
 Make the data list for Upper Pitt River with `S_new` set to the average spawner count of its last four brood years.
 Check that the Ricker model returns a finite number at the starting values.
-Then add `S_new` to row 1 of your report card, in `upper-pitt-river.R`.
+Then add `S_new` to row 1 of your report card, in `upper-pitt-river.qmd`.
 Use the names `pitt`, `dat_pitt` and `obj_pitt`, so that the Stellako objects stay as they are.
 
 :::::::::::::::::::::::: solution
@@ -530,7 +562,7 @@ The negative log-likelihood at the starting values is a finite number, `r round(
 The average spawner count of the last four brood years (2018 to 2021) is `r round(dat_pitt$S_new, 1)` thousand, much lower than the 50 thousand used for Stellako.
 
 Row 1: "Upper Pitt River, brood years 1948-2021, 74 years, spawners 2.1 to 74.6 thousand; S_new = 5.3 thousand spawners (the average of brood years 2018-2021)."
-In `upper-pitt-river.R`, below the code above, row 1 now reads `# Row 1 (data): Upper Pitt River, brood years 1948-2021, 74 years, spawners 2.1 to 74.6 thousand; S_new = 5.3 thousand spawners.`
+In `upper-pitt-river.qmd`, below the chunk with the code above, row 1 now reads `Row 1 (data): Upper Pitt River, brood years 1948-2021, 74 years, spawners 2.1 to 74.6 thousand; S_new = 5.3 thousand spawners.`
 
 :::::::::::::::::::::::::
 

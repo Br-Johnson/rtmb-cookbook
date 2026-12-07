@@ -7,9 +7,10 @@ At the end, a short script tells you whether everything works.
 
 ## Data Sets and Files
 
-Make a project folder (an RStudio or Positron project) with two subfolders, `data/` and `files/`, and three empty scripts: `my-recipes.R` (your recipe box, the functions you write), `stellako.R` (the code you type along with the instructor) and `upper-pitt-river.R` (your own work from the "Your Turn" challenges, with the report card as comment lines).
+Make a project folder (an RStudio or Positron project) with two subfolders, `data/` and `files/`, and three empty files: one R script, `my-recipes.R` (your recipe box, the functions you write), and two Quarto documents, `stellako.qmd` (the code you type along with the instructor) and `upper-pitt-river.qmd` (your own work from the "Your Turn" challenges, with the report card as text between the code chunks).
 In RStudio, use File > New Project > New Directory > New Project.
 In Positron, make a new folder and open it with File > Open Folder.
+A Quarto document holds code and text in one file: to make an empty one, make a new text file and save it in the project folder with a name that ends in `.qmd`.
 
 To download a file, right-click its link and choose Save Link As (in Safari, Download Linked File), save it in the folder shown, and check that its name has not gained a `.txt` ending.
 
@@ -18,10 +19,11 @@ Download these two data files into `data/`:
 - [the sockeye salmon data (sockeye.csv)](../episodes/data/sockeye.csv);
 - [the ocean index data (npgo.csv)](../episodes/data/npgo.csv).
 
-Download these three R scripts into `files/`:
+Download these four R scripts into `files/`:
 
 - [the Quick Start script (quick-start.R)](../episodes/files/quick-start.R), the whole Quick Start in one file, if you fall behind;
 - [the finished recipe box (cookbook.R)](../episodes/files/cookbook.R), every function the lesson teaches, used to catch up at the start of each episode;
+- [the interactive plots (explore.R)](../episodes/files/explore.R), six plots with sliders for the optional Explore boxes in Episodes 3, 4, 5, 6, 9 and 10;
 - [the capstone template (capstone-template.R)](../episodes/files/capstone-template.R), used on Day 2.
 
 Your project folder should then look like this:
@@ -34,10 +36,11 @@ my-project/
 |-- files/
 |   |-- capstone-template.R
 |   |-- cookbook.R
+|   |-- explore.R
 |   `-- quick-start.R
 |-- my-recipes.R
-|-- stellako.R
-`-- upper-pitt-river.R
+|-- stellako.qmd
+`-- upper-pitt-river.qmd
 ```
 
 Every path in the lesson, such as `read.csv("data/sockeye.csv")`, assumes that R is running in this project folder.
@@ -63,7 +66,7 @@ You need:
 
 - the current version of R (4.5 or later), installed from [CRAN, the R download site](https://cran.r-project.org/), not from Homebrew or conda;
 - [RStudio Desktop](https://posit.co/download/rstudio-desktop/) or [Positron](https://positron.posit.co/);
-- the R packages RTMB, dplyr and ggplot2.
+- the R packages RTMB, dplyr, ggplot2, rmarkdown and plotly.
 
 CRAN keeps its ready-made Windows and macOS packages up to date only for the current version of R and the one before it.
 With an older R, you may get an old version of RTMB, or R may ask you to compile it.
@@ -73,10 +76,12 @@ RTMB never compiles your models, so once the packages are installed you never ne
 Install the packages by running this in the R console (on Linux, read the Linux section below first):
 
 ```r
-install.packages(c("RTMB", "dplyr", "ggplot2"))
+install.packages(c("RTMB", "dplyr", "ggplot2", "rmarkdown", "plotly"))
 ```
 
 TMB is installed with RTMB.
+RStudio needs rmarkdown to run the code in a Quarto document, and Quarto needs it to render one; Quarto itself comes with RStudio and Positron.
+The interactive plots in the optional Explore boxes need plotly; nothing else in the lesson uses it.
 To find out which versions you have, run `R.version.string` and `packageVersion("RTMB")`.
 
 :::::::::::::::::::::::::::::::::::::::: spoiler

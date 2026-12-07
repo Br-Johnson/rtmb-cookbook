@@ -1,7 +1,7 @@
 ---
 title: "Estimates, Intervals and Derived Quantities"
 teaching: 30
-exercises: 20
+exercises: 23
 ---
 
 :::::::::::::::::::::::::::::::::::::::: questions
@@ -32,7 +32,7 @@ This episode opens step 5 of the [Quick Start](02-quick-start.Rmd): estimates wi
 
 ### Run This Only If You Are Starting Here
 
-If you have followed along in `stellako.R`, you already have these objects: skip this chunk.
+If you have followed along in `stellako.qmd`, you already have these objects: skip this chunk.
 If you are starting here or have restarted R, run this chunk first.
 It needs `data/sockeye.csv` and `files/cookbook.R` in your project (see [Setup](../learners/setup.md)).
 
@@ -251,7 +251,7 @@ Put up a green sticky note when your table has a row named `Rmax`.
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: instructor
 
-Copy `nll_ricker` in your script, rename it and add the two lines, saying aloud that each derived quantity goes into a copy of the function with a new name, so the original stays unchanged.
+Copy `nll_ricker` in your file, rename it and add the two lines, saying aloud that each derived quantity goes into a copy of the function with a new name, so the original stays unchanged.
 In Challenge 2, watch for `log(alpha)`: the function has no object called `alpha`, but ggplot2 has a function `alpha()`, so R stops with `non-numeric argument to mathematical function` (`sigma` gives the same error); inside the function, use the names in `par`, such as `log_alpha`.
 If you are behind, cut Challenge 2 (third on the list of cuts in the instructor notes) and tell learners that its solution is on the page.
 Then ask a 1-minute question instead: to report S_rep with an interval that stays above zero, which two lines do you add, and what must the new quantity's name start with?
@@ -456,16 +456,47 @@ Both shares come from the years the model was fitted to, so they describe the fi
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
+:::::::::::::::::::::::::::::::::::::::: callout
+
+### Explore: Both Bands at Any Level (optional, 3 minutes)
+
+Challenge 3 compared the two kinds of band at one level, 95%.
+`explore_bands()` in [explore.R](files/explore.R) draws both bands and puts their level on a slider.
+It needs the plotly package and the file `files/explore.R` (see [Setup](../learners/setup.md)).
+Run these two lines in a new chunk of `stellako.qmd`:
+
+```{r explore-bands, eval=FALSE}
+source("files/explore.R")      # the interactive plots
+explore_bands(ricker)
+```
+
+```{r explore-bands-live, echo=FALSE, results='asis'}
+source("files/explore.R"); source("../../scripts/explore_live.R")
+explore_live(explore_bands(ricker), "bands", call = "explore_bands(ricker)",
+             title = "Interactive plot: the confidence band and the prediction band at the level on the slider",
+             alt = "Screenshot of an interactive plot with the title Level 95%: 24% of the years are in the confidence band, 96% in the prediction band. Stellako recruits against spawners, both in thousands of fish, are grey points. A black Ricker curve rises to about 480 thousand recruits near 120 thousand spawners and then falls slowly. A dark grey band around the curve is narrow where spawners are few and reaches from about 150 to 830 thousand recruits at 250 thousand spawners. A light grey band is much wider, from near 0 to above 2,000 thousand recruits, and almost all of the points are inside it. Under the plot, one slider for the level of both bands has five positions from 50% to 99% and is at 95%.")
+```
+
+The dark band is the confidence band for the curve, and the light band is the prediction band for single years.
+The title shows the share of the 74 years that lie inside each band.
+Try these:
+
+- Read the title at 95%. The confidence band holds 24% of the years and the prediction band holds 96%, the two shares from Challenge 3.
+- Move the slider to 50%, 80%, 90% and 99%. The prediction band holds 59%, 85%, 93% and 99% of the years, close to its level each time.
+- Look at the confidence band at 99%. It holds only 35% of the years, so answer (c) of Challenge 3 cannot work: no level makes a band for the curve hold the single years.
+
+::::::::::::::::::::::::::::::::::::::::::::::::::
+
 :::::::::::::::::::::::::::::::::::::::: challenge
 
 ### Challenge 4: Your Turn: Upper Pitt River, Row 3 (7 minutes)
 
-Make the interval table for the Upper Pitt River Ricker model, `ricker_pitt`, and write two sentences for row 3 of your report card, with units, as a comment under the code in `upper-pitt-river.R`.
+Make the interval table for the Upper Pitt River Ricker model, `ricker_pitt`, and write two sentences for row 3 of your report card, with units, as a row line under the code chunk in `upper-pitt-river.qmd`.
 
 :::::::::::::::::::::::: hint
 
-`ricker_pitt` is in `upper-pitt-river.R` from Episode 4 (Challenge 4); if it is not in your workspace, run the script from the top.
-Without the script, fit it again with these three lines:
+`ricker_pitt` is in `upper-pitt-river.qmd` from Episode 4 (Challenge 4); if it is not in your workspace, run all its chunks.
+Without the document, fit it again with these three lines:
 
 - `pitt <- filter(sockeye, stock == "Upper Pitt River")`
 - `dat_pitt <- make_dat(pitt, S_new = mean(tail(pitt$spawners, 4)))`, where `S_new` is the average spawner count of the last four brood years
@@ -489,7 +520,7 @@ Recruitment peaks at about 20 thousand spawners (95% CI 15 to 28 thousand), well
 
 Like Stellako's S_max, this S_max lies inside the observed spawner counts, so it is not an extrapolation (Stellako's S_rep in Challenge 2 was).
 
-In `upper-pitt-river.R`, add the `ci_table(ricker_pitt)` line, then the row comment `# Row 3 (estimates): alpha 8.9 recruits per spawner when spawners are few (95% CI 6.5 to 12); S_max 20 thousand spawners (95% CI 15 to 28 thousand), inside the observed 2 to 75 thousand.`
+In `upper-pitt-river.qmd`, add the `ci_table(ricker_pitt)` line in a new chunk, then the row line `Row 3 (estimates): alpha 8.9 recruits per spawner when spawners are few (95% CI 6.5 to 12); S_max 20 thousand spawners (95% CI 15 to 28 thousand), inside the observed 2 to 75 thousand.`
 
 :::::::::::::::::::::::::
 

@@ -80,33 +80,35 @@ Table: Time budget per episode (minutes) and number of challenges.
 |------------------------------|---:|---:|---:|------:|
 | [01 Introduction: Salmon, Spawners and Recruits](../episodes/01-introduction.Rmd) | 15 | 10 | 25 | 2 |
 | [02 Quick Start: The Whole Workflow in Nine Steps](../episodes/02-quick-start.Rmd) | 40 | 20 | 60 | 6 |
-| [03 Writing a Model as a Likelihood](../episodes/03-likelihoods.Rmd) | 30 | 25 | 55 | 5 |
-| [04 Fitting a Model and Checking the Fit](../episodes/04-fit-and-check.Rmd) | 30 | 25 | 55 | 4 |
-| [05 Estimates, Intervals and Derived Quantities](../episodes/05-uncertainty.Rmd) | 30 | 20 | 50 | 4 (+1 optional) |
-| [06 Random Effects: Productivity That Changes over Time](../episodes/06-random-effects.Rmd) | 35 | 25 | 60 | 4 |
+| [03 Writing a Model as a Likelihood](../episodes/03-likelihoods.Rmd) | 30 | 28 | 58 | 5 |
+| [04 Fitting a Model and Checking the Fit](../episodes/04-fit-and-check.Rmd) | 30 | 28 | 58 | 4 |
+| [05 Estimates, Intervals and Derived Quantities](../episodes/05-uncertainty.Rmd) | 30 | 23 | 53 | 4 (+1 optional) |
+| [06 Random Effects: Productivity That Changes over Time](../episodes/06-random-effects.Rmd) | 35 | 28 | 63 | 4 |
 | [07 Checking a Model with Residuals](../episodes/07-residuals.Rmd) | 25 | 20 | 45 | 3 |
-| **Day 1** | **205** | **145** | **350** | |
+| **Day 1** | **205** | **157** | **362** | |
 | [08 Checking a Model with Simulation](../episodes/08-simulation.Rmd) | 25 | 25 | 50 | 6 |
-| [09 Comparing Models with AIC](../episodes/09-model-selection.Rmd) | 35 | 30 | 65 | 5 |
-| [10 Many Stocks: Random Effects for Groups](../episodes/10-many-stocks.Rmd) (optional) | 25 | 20 | 45 | 4 |
+| [09 Comparing Models with AIC](../episodes/09-model-selection.Rmd) | 35 | 33 | 68 | 5 |
+| [10 Many Stocks: Random Effects for Groups](../episodes/10-many-stocks.Rmd) (optional) | 25 | 23 | 48 | 4 |
 | [11 Forecasting and Testing Forecasts](../episodes/11-forecasting.Rmd) | 40 | 35 | 75 | 5 (+1 optional) |
 | [12 Capstone: A Model Report for a New Stock](../episodes/12-capstone.Rmd) | 10 | 80 | 90 | 2 (+1 optional) |
-| **Day 2** | **135** | **190** | **325** | |
-| **Total** | **340** | **335** | **675** | **50 (+3 optional)** |
+| **Day 2** | **135** | **196** | **331** | |
+| **Total** | **340** | **353** | **693** | **50 (+3 optional)** |
 
 - Exercises take half of the time.
   Episodes 1 to 11 have 50 challenges (two of them optional) in 330 minutes of teaching: one every 7 minutes on average.
+- Each of the six optional Explore boxes (Episodes 3, 4, 5, 6, 9 and 10) has 3 of the exercise minutes: learners run the two lines and move the sliders.
 - All times are first estimates.
   After you teach, replace `teaching:` and `exercises:` at the top of each episode with the times you measured.
 
 **When you fall behind, never speed up: cut whole pieces, and tell learners where the skipped material is.**
 Cut in this order:
 
-1. Episode 10 (Many Stocks). Tell the pooled-NPGO story in two minutes at the end of Episode 9: across all 19 stocks, the North Pacific Gyre Oscillation (NPGO) index lowers AIC by 16 without shared year effects, but raises it by 0.6 with them.
-2. In Episode 8, demonstrate the self-test instead of having learners type `self_test()`.
-3. Episode 3, Challenge 2 and Episode 5, Challenge 2.
-4. Episode 11, Challenge 3.
-5. Capstone rows 5 and 6.
+1. The Explore boxes (3 minutes each): point to them for the break.
+2. Episode 10 (Many Stocks). Tell the pooled-NPGO story in two minutes at the end of Episode 9: across all 19 stocks, the North Pacific Gyre Oscillation (NPGO) index lowers AIC by 16 without shared year effects, but raises it by 0.6 with them.
+3. In Episode 8, demonstrate the self-test instead of having learners type `self_test()`.
+4. Episode 3, Challenge 2 and Episode 5, Challenge 2.
+5. Episode 11, Challenge 3.
+6. Capstone rows 5 and 6.
 
 Never cut the Quick Start, Episode 4, the core of Episodes 7, 9 and 11, or capstone rows 2, 3, 7, 8 and 9.
 
@@ -128,15 +130,16 @@ Table: Day 1, one stock, one model, done properly.
 | 09:10 | 01 Introduction: Salmon, Spawners and Recruits | 25 |
 | 09:35 | 02 Quick Start: The Whole Workflow in Nine Steps | 60 |
 | 10:35 | Break | 15 |
-| 10:50 | 03 Writing a Model as a Likelihood | 55 |
-| 11:45 | 04 Fitting a Model and Checking the Fit | 55 |
-| 12:40 | Lunch (minute cards) | 50 |
-| 13:30 | 05 Estimates, Intervals and Derived Quantities | 50 |
-| 14:20 | 06 Random Effects: Productivity That Changes over Time | 60 |
-| 15:20 | Break | 15 |
-| 15:35 | 07 Checking a Model with Residuals | 45 |
-| 16:20 | Wrap-up: report-card rows 1 to 5; one-up/one-down | 10 |
-| 16:30 | End | |
+| 10:50 | 03 Writing a Model as a Likelihood | 58 |
+| 11:48 | 04 Fitting a Model and Checking the Fit | 58 |
+| 12:46 | Lunch (minute cards) | 50 |
+| 13:36 | 05 Estimates, Intervals and Derived Quantities | 53 |
+| 14:29 | 06 Random Effects: Productivity That Changes over Time | 63 |
+| 15:32 | Break | 15 |
+| 15:47 | 07 Checking a Model with Residuals | 45 |
+| 16:32 | Wrap-up: report-card rows 1 to 5; one-up/one-down | 10 |
+| 16:42 | Spare time for overruns | 3 |
+| 16:45 | End | |
 
 Table: Day 2, check, compare, forecast.
 
@@ -144,10 +147,10 @@ Table: Day 2, check, compare, forecast.
 |-----|-------------------------|----:|
 | 09:00 | What we changed after Day 1's feedback | 5 |
 | 09:05 | 08 Checking a Model with Simulation (opens with the Parsons warm-up, in which learners put shuffled lines of code in order) | 50 |
-| 09:55 | 09 Comparing Models with AIC | 65 |
-| 11:00 | Break | 15 |
-| 11:15 | 10 Many Stocks: Random Effects for Groups (optional) | 45 |
-| 12:00 | Lunch (minute cards) | 60 |
+| 09:55 | 09 Comparing Models with AIC | 68 |
+| 11:03 | Break | 15 |
+| 11:18 | 10 Many Stocks: Random Effects for Groups (optional) | 48 |
+| 12:06 | Lunch (minute cards) | 54 |
 | 13:00 | 11 Forecasting and Testing Forecasts | 75 |
 | 14:15 | Break | 15 |
 | 14:30 | 12 Capstone: A Model Report for a New Stock | 90 |
@@ -155,7 +158,7 @@ Table: Day 2, check, compare, forecast.
 | 16:15 | Spare time for overruns | 15 |
 | 16:30 | End | |
 
-If you cut Episode 10, Day 2 gains 45 minutes: give 30 to the capstone and keep 15 in reserve.
+If you cut Episode 10, Day 2 gains 48 minutes: give 30 to the capstone and keep 18 in reserve.
 For four half-days, split after Episodes 4, 7 and 10.
 
 ## Sticky-Note Checkpoints
@@ -241,10 +244,10 @@ Table: Misconceptions, the evidence to re-teach with, and where the lesson targe
 Say these out loud when they first come up; experienced R users do them without thinking.
 
 - Work in a project, and use relative paths such as `data/sockeye.csv`.
-- Keep code in a script, not in the console, so you can rerun it.
+- Keep code in a script or a Quarto document, not in the console, so you can rerun it.
 - Read an error message from the bottom up, then find it on the [Troubleshooting](../learners/troubleshooting.md) page.
 - Call `set.seed()` before anything that simulates, so the numbers can be reproduced.
-- Save `upper-pitt-river.R` as you go: each "Your Turn" challenge adds its code and its row comment as soon as it runs, and by Episode 11 the script runs the stock from the data to a tested forecast.
+- Save `upper-pitt-river.qmd` as you go: each "Your Turn" challenge adds its code chunk and its row line as soon as it runs, and by Episode 11 the document runs the stock from the data to a tested forecast.
 - Use new object names in your own experiments (`ricker_test`, not `ricker`), so you do not overwrite the demonstration objects that later steps use.
 
 ## Answer Keys
