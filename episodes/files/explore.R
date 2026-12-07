@@ -11,7 +11,7 @@
 
 ## ---- Score any guess: Ricker curve, sliders, live negative log-likelihood   [Likelihoods]
 explore_ricker <- function(dat) {
-  if (!requireNamespace("plotly", quietly = TRUE)) stop('Run install.packages("plotly") first.')
+  explore_ready()
   start  <- start_ricker(dat)                                  # the sliders begin here
   grids  <- list(log_alpha = seq(0, 4, by = 0.05),
                  Smax      = slider_values(min(dat$S) / 2, max(dat$S) * 20),
@@ -25,7 +25,7 @@ explore_ricker <- function(dat) {
   sliders <- lapply(seq_along(grids), function(i) {
     n <- names(grids)[i]
     list(name = n, active = which(grids[[n]] == first[[n]]) - 1, x = 0, len = 1, y = 0,
-         yanchor = "top", pad = list(t = 45 + 75 * (i - 1)), minorticklen = 0,
+         yanchor = "top", pad = list(t = 60 + 75 * (i - 1)), minorticklen = 0,
          currentvalue = list(prefix = prefix[[n]]),
          steps = lapply(grids[[n]], function(v) list(label = format(v), value = format(v), method = "skip")))
   })
@@ -35,12 +35,11 @@ explore_ricker <- function(dat) {
                          hoverinfo = "skip", name = "Ricker curve")
   p <- plotly::add_markers(p, x = dat$S, y = dat$S * exp(dat$logRS), name = "Data",
                            marker = list(color = "#666666", size = 7))
-  p <- plotly::layout(p, sliders = sliders, margin = list(t = 80), title = list(text = " ", y = 0.97, yanchor = "top"),
+  p <- plotly::layout(p, sliders = sliders, title = list(text = " "),
                       xaxis  = list(title = "Spawners (thousands)", range = range(S_grid)),
                       yaxis  = list(title = "Recruits (thousands)",
-                                    range = c(0, max(dat$S * exp(dat$logRS)) * 1.1)),
-                      legend = list(orientation = "h", x = 0, y = 1.02, yanchor = "bottom"))
-  p <- explore_size(p, 700)
+                                    range = c(0, max(dat$S * exp(dat$logRS)) * 1.1)))
+  p <- explore_size(p, 750)
   htmlwidgets::onRender(p, "
     function(el, x, d) {
       var now = d.first;
@@ -65,7 +64,7 @@ explore_ricker <- function(dat) {
 ## ---- Hold sd_walk at a value and see the path of productivity            [Random effects]
 ## m is a fitted random-walk model; first_year is the first brood year in the data.
 explore_walk <- function(m, first_year = 1, sd_walk = c(0.001, 0.01, 0.02, 0.05, 0.1, 0.2, 0.3, 0.5, 1)) {
-  if (!requireNamespace("plotly", quietly = TRUE)) stop('Run install.packages("plotly") first.')
+  explore_ready()
   best <- exp(m$opt$par[["log_sd_walk"]])                      # the estimate
   sds  <- sort(c(sd_walk[abs(log(sd_walk / best)) > 0.2], best))
   year <- first_year + seq_along(m$par$log_alpha_year) - 1
@@ -82,7 +81,7 @@ explore_walk <- function(m, first_year = 1, sd_walk = c(0.001, 0.01, 0.02, 0.05,
          upper = exp(est[, "Estimate"] + 1.96 * est[, "Std. Error"]),
          alone = exp(m$dat$logRS + m$dat$S / exp(opt$par[["log_Smax"]])))  # each year by itself
   })
-  title <- function(i) paste0("sd_walk held at ", signif(sds[i], 2), ": negative log-likelihood <b>",
+  title <- function(i) paste0("sd_walk held at ", signif(sds[i], 2), ":<br>negative log-likelihood <b>",
                               format(round(fits[[i]]$nll, 2), nsmall = 2), "</b>",
                               if (sds[i] == best) " (the lowest)")
   steps <- lapply(seq_along(sds), function(i) {
@@ -99,22 +98,21 @@ explore_walk <- function(m, first_year = 1, sd_walk = c(0.001, 0.01, 0.02, 0.05,
                          name = "Estimated productivity")
   p <- plotly::add_markers(p, x = year[m$dat$year], y = f$alone, name = "Each brood year by itself",
                            marker = list(color = "#666666", size = 6))
-  p <- plotly::layout(p, margin = list(t = 80), title = list(text = title(i0), y = 0.97, yanchor = "top"),
+  p <- plotly::layout(p, title = list(text = title(i0)),
                       sliders = list(list(active = i0 - 1, steps = steps, x = 0, len = 1, y = 0,
-                                          yanchor = "top", pad = list(t = 45),
+                                          yanchor = "top", pad = list(t = 60),
                                           currentvalue = list(prefix = "sd_walk: "))),
                       xaxis  = list(title = "Brood year"),
                       yaxis  = list(title = "Productivity (recruits per spawner)", type = "log",
                                     tickvals = c(0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100, 200),
-                                    range = log10(range(everything) * c(0.8, 1.25))),
-                      legend = list(orientation = "h", x = 0, y = 1.02, yanchor = "bottom"))
-  explore_size(p, 540)
+                                    range = log10(range(everything) * c(0.8, 1.25))))
+  explore_size(p, 590)
 }
 
 ## ---- Watch nlminb() walk down the valley, one step for each slider position   [Fit and check]
 ## The map shows the two curve parameters; at each spot it uses the sigma that fits best there.
 explore_valley <- function(dat, start = start_ricker(dat)) {
-  if (!requireNamespace("plotly", quietly = TRUE)) stop('Run install.packages("plotly") first.')
+  explore_ready()
   obj  <- MakeADFun(function(p) nll_ricker(p, dat), start, silent = TRUE)
   path <- list(c(obj$par, nll = obj$fn(obj$par)))              # step 0: the starting values
   repeat {                                                     # stop nlminb() after 1, 2, 3, ... steps
@@ -132,7 +130,7 @@ explore_valley <- function(dat, start = start_ricker(dat)) {
     n / 2 * (log(2 * pi * mean((dat$logRS - log_alpha + dat$S / exp(log_Smax))^2)) + 1)
   }))
   gap   <- max(1, round((max(path[, "nll"]) - path[last, "nll"]) / 15))   # score between two lines
-  title <- function(i) paste0("Step ", i - 1, " of ", last - 1, ": negative log-likelihood <b>",
+  title <- function(i) paste0("Step ", i - 1, " of ", last - 1, ":<br>negative log-likelihood <b>",
                               format(round(path[i, "nll"], 2), nsmall = 2), "</b>",
                               if (i == last) " (the lowest)")
   steps <- lapply(seq_len(last), function(i) {
@@ -143,7 +141,7 @@ explore_valley <- function(dat, start = start_ricker(dat)) {
   })
   p <- plotly::plot_ly()
   p <- plotly::add_contour(p, x = a, y = s, z = height, hoverinfo = "skip", showscale = FALSE,
-                           name = paste("Lines of equal score,", gap, "apart"), showlegend = TRUE,
+                           name = paste("Lines of equal score,", gap, "apart"), showlegend = TRUE, legendrank = 1001,
                            line = list(color = "#999999", width = 1),
                            contours = list(coloring = "none", start = path[last, "nll"] + gap,
                                            end = path[last, "nll"] + 40 * gap, size = gap))
@@ -154,20 +152,19 @@ explore_valley <- function(dat, start = start_ricker(dat)) {
                            hoverinfo = "skip", marker = list(color = "black", size = 13))
   p <- plotly::add_markers(p, x = path[last, "log_alpha"], y = path[last, "log_Smax"], name = "Lowest spot",
                            hoverinfo = "skip", marker = list(color = "black", size = 11, symbol = "x-thin-open"))
-  p <- plotly::layout(p, margin = list(t = 80), title = list(text = title(1), y = 0.97, yanchor = "top"),
+  p <- plotly::layout(p, title = list(text = title(1)),
                       sliders = list(list(active = 0, steps = steps, x = 0, len = 1, y = 0,
-                                          yanchor = "top", pad = list(t = 45),
+                                          yanchor = "top", pad = list(t = 60),
                                           currentvalue = list(prefix = "Step: "))),
                       xaxis  = list(title = "log_alpha", range = range(a)),
-                      yaxis  = list(title = "log_Smax", range = range(s)),
-                      legend = list(orientation = "h", x = 0, y = 1.02, yanchor = "bottom"))
-  explore_size(p, 600)
+                      yaxis  = list(title = "log_Smax", range = range(s)))
+  explore_size(p, 650)
 }
 
 ## ---- The band for the curve and the band for single years, at any level        [Uncertainty]
 ## m is a fitted Ricker or Beverton-Holt model. It needs fit_model() and predict_recruits().
 explore_bands <- function(m, level = c(0.5, 0.8, 0.9, 0.95, 0.99)) {
-  if (!requireNamespace("plotly", quietly = TRUE)) stop('Run install.packages("plotly") first.')
+  explore_ready()
   dat  <- m$dat
   grid <- seq(1, max(dat$S) * 1.05, length.out = 120)
   dat$S_new <- c(grid, m$dat$S)                                # a grid for the bands, then every year
@@ -179,7 +176,7 @@ explore_bands <- function(m, level = c(0.5, 0.8, 0.9, 0.95, 0.99)) {
     pred <- predict_recruits(m2, interval = "prediction", level = lv)
     inside <- function(b) round(100 * mean(R >= b$lower[-on_grid] & R <= b$upper[-on_grid]))
     list(conf = conf[on_grid, ], pred = pred[on_grid, ],
-         title = paste0("Level ", 100 * lv, "%: <b>", inside(conf), "%</b> of the years are in the ",
+         title = paste0("Level ", 100 * lv, "%: <b>", inside(conf), "%</b> of the years are in the<br>",
                         "confidence band, <b>", inside(pred), "%</b> in the prediction band"))
   })
   steps <- lapply(seq_along(level), function(i) {
@@ -192,25 +189,23 @@ explore_bands <- function(m, level = c(0.5, 0.8, 0.9, 0.95, 0.99)) {
   b  <- bands[[i0]]
   p <- plotly::plot_ly()
   p <- explore_band(p, grid, b$pred$lower, b$pred$upper, "Prediction band (single years)", "rgba(0,0,0,0.10)")
-  p <- explore_band(p, grid, b$conf$lower, b$conf$upper, "Confidence band (the curve)", "rgba(0,0,0,0.30)")
+  p <- explore_band(p, grid, b$conf$lower, b$conf$upper, "Confidence band (curve)", "rgba(0,0,0,0.30)")
   p <- plotly::add_lines(p, x = grid, y = b$conf$median, line = list(color = "black", width = 2),
                          hoverinfo = "skip", name = "Fitted curve")
   p <- plotly::add_markers(p, x = m$dat$S, y = R, name = "Data", marker = list(color = "#666666", size = 7))
-  p <- plotly::layout(p, margin = list(t = 80),
-                      title = list(text = b$title, y = 0.97, yanchor = "top", font = list(size = 15)),
+  p <- plotly::layout(p, title = list(text = b$title),
                       sliders = list(list(active = i0 - 1, steps = steps, x = 0, len = 1, y = 0,
-                                          yanchor = "top", pad = list(t = 45),
+                                          yanchor = "top", pad = list(t = 60),
                                           currentvalue = list(prefix = "Level of both bands: "))),
                       xaxis  = list(title = "Spawners (thousands)", range = c(0, max(grid))),
-                      yaxis  = list(title = "Recruits (thousands)", range = c(0, max(R) * 1.1)),
-                      legend = list(orientation = "h", x = 0, y = 1.02, yanchor = "bottom"))
-  explore_size(p, 560)
+                      yaxis  = list(title = "Recruits (thousands)", range = c(0, max(R) * 1.1)))
+  explore_size(p, 610)
 }
 
 ## ---- Why AIC has a penalty: add columns of random numbers to the Ricker model   [Comparing models]
 ## The slider sets the penalty for each parameter; 2 gives AIC. Another seed gives other random numbers.
 explore_aic <- function(dat, n_noise = 10, penalty = seq(0, 4, by = 0.5), seed = 1) {
-  if (!requireNamespace("plotly", quietly = TRUE)) stop('Run install.packages("plotly") first.')
+  explore_ready()
   old <- globalenv()$.Random.seed                              # leave your random numbers as they were
   on.exit(if (is.null(old)) rm(".Random.seed", envir = globalenv()) else assign(".Random.seed", old, globalenv()))
   set.seed(seed)
@@ -223,7 +218,7 @@ explore_aic <- function(dat, n_noise = 10, penalty = seq(0, 4, by = 0.5), seed =
   fit   <- two_nll - two_nll[1]                                # change from the model with no noise
   score <- lapply(penalty, function(pen) fit + pen * (0:n_noise))
   title <- function(i) paste0("Penalty ", penalty[i], " for each parameter", if (penalty[i] == 2) " (AIC)",
-                              ": the lowest score has <b>", which.min(score[[i]]) - 1, "</b> columns of noise")
+                              ":<br>the lowest score has <b>", which.min(score[[i]]) - 1, "</b> columns of noise")
   steps <- lapply(seq_along(penalty), function(i) {
     best <- which.min(score[[i]])
     list(label = penalty[i], method = "update",
@@ -234,28 +229,27 @@ explore_aic <- function(dat, n_noise = 10, penalty = seq(0, 4, by = 0.5), seed =
   best <- which.min(score[[i0]])
   p <- plotly::plot_ly()
   p <- plotly::add_trace(p, x = 0:n_noise, y = fit, type = "scatter", mode = "lines+markers",
-                         name = "Fit alone: 2 x negative log-likelihood", line = list(color = "#999999", dash = "dash"),
+                         name = "Fit alone", line = list(color = "#999999", dash = "dash"),
                          marker = list(color = "#999999", size = 6))
   p <- plotly::add_trace(p, x = 0:n_noise, y = score[[i0]], type = "scatter", mode = "lines+markers",
                          name = "Score: fit + penalty",
                          line = list(color = "black", width = 2), marker = list(color = "black", size = 7))
   p <- plotly::add_markers(p, x = best - 1, y = score[[i0]][best], name = "Lowest score", hoverinfo = "skip",
                            marker = list(color = "rgba(0,0,0,0)", size = 18, line = list(color = "black", width = 2)))
-  p <- plotly::layout(p, margin = list(t = 80), title = list(text = title(i0), y = 0.97, yanchor = "top"),
+  p <- plotly::layout(p, title = list(text = title(i0)),
                       sliders = list(list(active = i0 - 1, steps = steps, x = 0, len = 1, y = 0,
-                                          yanchor = "top", pad = list(t = 45),
+                                          yanchor = "top", pad = list(t = 60),
                                           currentvalue = list(prefix = "Penalty: "))),
                       xaxis  = list(title = "Columns of random numbers in the model", dtick = 1),
                       yaxis  = list(title = "Change from the Ricker model",
-                                    range = range(unlist(score), fit) + c(-2, 2)),
-                      legend = list(orientation = "h", x = 0, y = 1.02, yanchor = "bottom"))
-  explore_size(p, 560)
+                                    range = range(unlist(score), fit) + c(-2, 2)))
+  explore_size(p, 610)
 }
 
 ## ---- Hold the SD among stocks at a value and see how far each stock moves        [Many stocks]
 ## m is the fitted many-stocks model; shrink is the lesson's table with columns stock and separate.
 explore_shrink <- function(m, shrink, sd_stock = c(0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2)) {
-  if (!requireNamespace("plotly", quietly = TRUE)) stop('Run install.packages("plotly") first.')
+  explore_ready()
   best <- exp(m$opt$par[["log_sd_stock"]])                     # the estimate
   sds  <- sort(c(sd_stock[abs(log(sd_stock / best)) > 0.2], best))
   fits <- lapply(sds, function(s) {                            # one fit for each slider position
@@ -270,7 +264,7 @@ explore_shrink <- function(m, shrink, sd_stock = c(0.01, 0.02, 0.05, 0.1, 0.2, 0
   shrink <- shrink[order(shrink$separate), ]                   # lowest at the bottom, as in the lesson
   index  <- match(shrink$stock, sort(shrink$stock))            # each stock's place in log_alpha_stock
   arrows <- function(f) c(rbind(shrink$separate, f$pooled[index], NA))
-  title  <- function(i) paste0("sd_stock held at ", signif(sds[i], 2), ": negative log-likelihood <b>",
+  title  <- function(i) paste0("sd_stock held at ", signif(sds[i], 2), ":<br>negative log-likelihood <b>",
                                format(round(fits[[i]]$nll, 2), nsmall = 2), "</b>",
                                if (sds[i] == best) " (the lowest)")
   steps <- lapply(seq_along(sds), function(i) {
@@ -290,14 +284,13 @@ explore_shrink <- function(m, shrink, sd_stock = c(0.01, 0.02, 0.05, 0.1, 0.2, 0
                            marker = list(color = "black", size = 8))
   p <- plotly::add_lines(p, x = rep(f$average, 2), y = shrink$stock[c(1, nrow(shrink))], hoverinfo = "skip",
                          line = list(color = "black", width = 1, dash = "dash"), name = "The average stock")
-  p <- plotly::layout(p, margin = list(t = 80, l = 110), title = list(text = title(i0), y = 0.97, yanchor = "top"),
+  p <- plotly::layout(p, margin = list(l = 110), title = list(text = title(i0)),
                       sliders = list(list(active = i0 - 1, steps = steps, x = 0, len = 1, y = 0,
-                                          yanchor = "top", pad = list(t = 45),
+                                          yanchor = "top", pad = list(t = 60),
                                           currentvalue = list(prefix = "sd_stock: "))),
                       xaxis  = list(title = "Productivity (recruits per spawner)"),
-                      yaxis  = list(title = "", categoryorder = "array", categoryarray = shrink$stock),
-                      legend = list(orientation = "h", x = 0, y = 1.02, yanchor = "bottom"))
-  explore_size(p, 680)
+                      yaxis  = list(title = "", categoryorder = "array", categoryarray = shrink$stock))
+  explore_size(p, 730)
 }
 
 ## ---- Pieces the plots share ----------------------------------------------------------------
@@ -307,11 +300,20 @@ explore_band <- function(p, x, lower, upper, name, fill = "rgba(0,0,0,0.12)") {
   plotly::add_lines(p, x = x, y = upper, line = list(width = 0), fill = "tonexty",
                     fillcolor = fill, hoverinfo = "skip", name = name)
 }
-## A fixed height (so the sliders fit) and no toolbar. Under a code chunk, RStudio gives a plot
-## a frame of one shape; knitr$figure = FALSE makes RStudio fit the frame to the plot instead.
+## plotly must be there. Its start-up messages are hidden: with a message under the chunk,
+## RStudio shows the plot in a short frame that cuts off the sliders.
+explore_ready <- function() {
+  if (!suppressMessages(requireNamespace("plotly", quietly = TRUE))) stop('Run install.packages("plotly") first.')
+}
+## The same frame for every plot: a fixed height (so the sliders fit), room at the top for a title
+## of two lines and a legend of two rows (so they fit a narrow pane), and no toolbar. Under a code
+## chunk, RStudio gives a plot a frame of one shape; knitr$figure = FALSE makes it fit the plot.
 explore_size <- function(p, height) {
   p$height <- height
   p$sizingPolicy$knitr$figure <- FALSE
+  p <- plotly::layout(p, margin = list(t = 115, r = 20), title = list(y = 1, yanchor = "top", pad = list(t = 22)),
+                      legend = list(orientation = "h", x = 0, y = 1.02, yanchor = "bottom",
+                                    entrywidth = 0.5, entrywidthmode = "fraction"))
   plotly::config(p, displayModeBar = FALSE)
 }
 ## Round numbers for a slider, with equal steps on the log scale
