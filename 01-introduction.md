@@ -85,7 +85,9 @@ Write the units every time you report a number: "122 thousand spawners", not "12
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: instructor
 
-Before the first chunk, check that every learner has a project with `data/` and `files/` folders and three empty scripts: `my-recipes.R`, `stellako.R` and `upper-pitt-river.R`.
+Before the first chunk, check that every learner has a project with `data/` and `files/` folders and three empty files: the R script `my-recipes.R` and the Quarto documents `stellako.qmd` and `upper-pitt-river.qmd`.
+Before Challenge 2, show one code chunk in a Quarto document: in RStudio, the output and the plots appear under the chunk; in Positron, they go to the Console and Plots panes.
+Learners then type the first chunk of `upper-pitt-river.qmd`: check that `source("files/cookbook.R")` runs without an error for everyone, because it fails when the file is not in `files/`.
 Show where the code handout is (`files/code-handout.R` on the lesson website): it collects the recipe code of every episode.
 Keep this episode to 25 minutes and do not introduce models yet; the Quick Start does that next.
 
@@ -345,9 +347,45 @@ Table: The model report card, completed for Stellako.
 
 In the capstone, the same table becomes a checklist that says when each row is done.
 
-Open `upper-pitt-river.R` in your project now (create an empty R script with that name if you do not have one).
-It is your own analysis script: in each episode, a "Your Turn" challenge adds the code for one step and a comment line that records the report-card row it produces, starting with Challenge 2.
+Open `upper-pitt-river.qmd` in your project now (create an empty Quarto document with that name if you do not have one).
+It is your own analysis document: in each episode, a "Your Turn" challenge adds a code chunk for one step and a line of text, the row line, that records the report-card row it produces, starting with Challenge 2.
 By Episode 11 it runs Upper Pitt River from the data to a tested forecast, and the capstone asks you to do the same for a new stock.
+
+:::::::::::::::::::::::::::::::::::::::: callout
+
+### How a Quarto Document Works
+
+A Quarto document holds code and text in one file.
+Code goes into code chunks, and everything outside the chunks is text:
+
+
+```` text
+```{r}
+# the code for one step
+```
+
+Row 1 (data): the text of one report-card row.
+````
+
+- A chunk starts with the line ```` ```{r} ```` and ends with the line ```` ``` ````. Type the two lines, or insert an empty chunk with Ctrl+Alt+I in RStudio or Ctrl+Shift+I in Positron (on a Mac, Cmd+Option+I or Cmd+Shift+I).
+- Run the code in a chunk as you do in a script: Ctrl+Enter runs the current line, and Ctrl+Alt+R runs all the chunks from the top (on a Mac, Cmd+Enter and Cmd+Option+R).
+- Write each row line outside the chunks, with an empty line above it and below it. Do not start it with `#`: outside a chunk, `#` starts a heading.
+
+::::::::::::::::::::::::::::::::::::::::::::::::::
+
+Make this the first chunk of `upper-pitt-river.qmd`, and run it:
+
+
+``` r
+library(RTMB)
+library(dplyr)
+library(ggplot2)
+source("files/cookbook.R")        # the finished recipe box
+sockeye <- read.csv("data/sockeye.csv")
+```
+
+It loads the packages, the data and `files/cookbook.R`, the finished recipe box from [Setup](../learners/setup.md), which holds every function the lesson teaches.
+With this chunk first, the document runs from the top in a new R session: "run all the chunks" brings back every object after you restart R, and you can render the document as a report.
 
 :::::::::::::::::::::::::::::::::::::::: challenge
 
@@ -358,7 +396,7 @@ Call its data frame `pitt`, so that `my_stock` stays Stellako.
 Describe in one sentence how log(R/S) changed after 2000.
 
 Then start your report card.
-In `upper-pitt-river.R`, keep the code you ran, then write row 1 under it as a comment line (starting with `#`): the first and last brood year, the number of years, and the range of spawners with units.
+In `upper-pitt-river.qmd`, put the code you ran into a new code chunk below the first chunk, then write row 1 under the new chunk as a row line: the first and last brood year, the number of years, and the range of spawners with units.
 
 :::::::::::::::::::::::: hint
 
@@ -433,7 +471,7 @@ pitt %>%
 After 2000, log(R/S) fell: it averaged about 1.85 (6.3 recruits per spawner) before 2000 and 0.52 (1.7) since, and nine of the 22 years since 2000 are below zero, meaning fewer recruits than spawners.
 
 Row 1: "Upper Pitt River, brood years 1948-2021, 74 years, spawners 2.1 to 74.6 thousand."
-In `upper-pitt-river.R`, below the code above, it reads `# Row 1 (data): Upper Pitt River, brood years 1948-2021, 74 years, spawners 2.1 to 74.6 thousand.`
+In `upper-pitt-river.qmd`, below the chunk with the code above, it reads `Row 1 (data): Upper Pitt River, brood years 1948-2021, 74 years, spawners 2.1 to 74.6 thousand.`
 Episode 3 adds the spawner count for the forecast to this row.
 
 :::::::::::::::::::::::::

@@ -1,7 +1,7 @@
 ---
 title: "Many Stocks: Random Effects for Groups"
 teaching: 25
-exercises: 20
+exercises: 23
 ---
 
 :::::::::::::::::::::::::::::::::::::::: questions
@@ -31,7 +31,7 @@ It is optional: the episodes after it use only the single-stock recipes.
 
 ### Run This Only If You Are Starting Here
 
-If you have followed along in `stellako.R`, you already have these objects: skip this chunk.
+If you have followed along in `stellako.qmd`, you already have these objects: skip this chunk.
 If you are starting here or have restarted R, run this chunk first.
 It needs `data/sockeye.csv`, `data/npgo.csv` and `files/cookbook.R` in your project (see [Setup](../learners/setup.md)).
 
@@ -327,6 +327,55 @@ At the bottom, Scotch Creek (6.4 to 8.7) and Late Shuswap (6.6 to 8.6) move up.
 Quesnel and Bowron, already close to the average, barely move (9.7 to 9.5).
 A stock's estimate moves most when it is far from the average and its own data say little about it: few years, or a lot of scatter from year to year.
 The pooled model weighs each stock's own data against what the other stocks suggest.
+
+:::::::::::::::::::::::::::::::::::::::: callout
+
+### Explore: Hold sd_stock at Other Values (optional, 3 minutes)
+
+How far the arrows reach depends on one number: sd_stock, the standard deviation among stocks.
+`explore_shrink()` in [explore.R](files/explore.R) fits the pooled model again with sd_stock held at each value on a slider: eight fits, in about a second.
+It needs the plotly package and the file `files/explore.R` (see [Setup](../learners/setup.md)).
+Run these two lines in a new chunk of `stellako.qmd`:
+
+
+``` r
+source("files/explore.R")      # the interactive plots
+explore_shrink(stocks, shrink)
+```
+
+
+```{=html}
+<figure>
+<a class="explore-live" href="fig/10-many-stocks-rendered-explore-shrink.html" title="Interactive plot: the pooled productivity of 19 stocks with sd_stock held at the value on the slider" data-height="730"><img src="fig/explore-shrink.png" alt="Screenshot of an interactive plot with the title sd_stock held at 0.11: negative log-likelihood 1883.81 (the lowest). Productivity, in recruits per spawner, for 19 sockeye stocks, sorted from Scotch Creek at the bottom to Weaver Creek at the top. For each stock, a grey line joins an open circle, the estimate from its own data, between 6.4 and 15.7, to a black dot, its pooled estimate, between 8.6 and 10.5. A dashed vertical line marks the average stock at 9.5. Under the plot, one slider for sd_stock has eight positions from 0.01 to 2 and is at 0.11." class="figure mx-auto d-block" style="width: 100%; max-width: 640px;"></a>
+<figcaption>The plot that <code>explore_shrink(stocks, shrink)</code> makes. It is live: try it here, or <a href="fig/10-many-stocks-rendered-explore-shrink.html">open it in its own page</a>.</figcaption>
+</figure>
+<script>
+document.querySelectorAll("a.explore-live").forEach(function (a) {
+  var frame = document.createElement("iframe");
+  frame.title = a.title;
+  frame.loading = "lazy";
+  frame.style.cssText = "display: block; width: 100%; min-width: 672px; max-width: 760px; margin: 0 auto; border: 0; height: " + a.dataset.height + "px;";
+  frame.src = a.href;
+  var box = document.createElement("div");                    // on a narrow screen the plot moves sideways
+  box.style.overflowX = "auto";
+  box.appendChild(frame);
+  var text = document.createElement("span");                  // the description, for screen readers
+  text.className = "visually-hidden";
+  text.textContent = a.firstElementChild.alt;
+  a.replaceWith(box, text);
+});
+</script>
+```
+
+For each stock, the open circle is the estimate from its own data, the black dot is the pooled estimate, and the dashed line is the average stock.
+The title shows the negative log-likelihood with sd_stock held at the slider's value.
+Try these:
+
+- Move the slider to 0.01. Every black dot is on the dashed line, at 9.4 recruits per spawner: with almost no differences allowed, all 19 stocks get the same productivity.
+- Move it to 2. Each black dot is on or near its open circle: with large differences allowed, each stock keeps the estimate from its own data. The score is 1915.99, 32 above the lowest, because the 19 stocks are much more alike than an sd_stock of 2 expects.
+- Find the lowest score. It is 1883.81 at 0.11, the estimate: fitting sd_stock is how the data decide how much to pool.
+
+::::::::::::::::::::::::::::::::::::::::::::::::::
 
 :::::::::::::::::::::::::::::::::::::::: spoiler
 

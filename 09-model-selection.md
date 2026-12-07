@@ -1,7 +1,7 @@
 ---
 title: "Comparing Models with AIC"
 teaching: 35
-exercises: 30
+exercises: 33
 ---
 
 :::::::::::::::::::::::::::::::::::::::: questions
@@ -30,7 +30,7 @@ This episode opens step 8 of the [Quick Start](02-quick-start.Rmd): comparing mo
 
 ### Run This Only If You Are Starting Here
 
-If you have followed along in `stellako.R`, you already have these objects: skip this chunk.
+If you have followed along in `stellako.qmd`, you already have these objects: skip this chunk.
 If you are starting here or have restarted R, run this chunk first.
 It needs `data/sockeye.csv`, `data/npgo.csv` and `files/cookbook.R` in your project (see [Setup](../learners/setup.md)).
 
@@ -100,6 +100,58 @@ Its 75 yearly productivities are random effects, which RTMB averages over, so th
 Why a penalty?
 An extra parameter lets a model bend closer to the data, so the negative log-likelihood alone would always favour the bigger model.
 With a penalty of 2 per parameter, an extra parameter lowers AIC only if it lowers the negative log-likelihood by more than 1.
+
+:::::::::::::::::::::::::::::::::::::::: callout
+
+### Explore: Why AIC Has a Penalty (optional, 3 minutes)
+
+`explore_aic()` in [explore.R](files/explore.R) adds columns of random numbers to the Ricker model, one after the other.
+Each column gets its own parameter, and no column knows anything about salmon.
+A slider sets the penalty for each parameter.
+It needs the plotly package and the file `files/explore.R` (see [Setup](../learners/setup.md)).
+Run these two lines in a new chunk of `stellako.qmd`:
+
+
+``` r
+source("files/explore.R")      # the interactive plots
+explore_aic(dat)
+```
+
+
+```{=html}
+<figure>
+<a class="explore-live" href="fig/09-model-selection-rendered-explore-aic.html" title="Interactive plot: the fit and the score of the Ricker model as columns of random numbers are added" data-height="610"><img src="fig/explore-aic.png" alt="Screenshot of an interactive plot with the title Penalty 2 for each parameter (AIC): the lowest score has 0 columns of noise. The horizontal axis is the number of columns of random numbers in the model, from 0 to 10, and the vertical axis is the change from the Ricker model. A dashed grey line, the fit alone, falls from 0 to about -10. A black line, the score, rises from 0 to about 10. A circle marks the lowest score, at 0 columns. Under the plot, one slider for the penalty has nine positions from 0 to 4 and is at 2." class="figure mx-auto d-block" style="width: 100%; max-width: 640px;"></a>
+<figcaption>The plot that <code>explore_aic(dat)</code> makes. It is live: try it here, or <a href="fig/09-model-selection-rendered-explore-aic.html">open it in its own page</a>.</figcaption>
+</figure>
+<script>
+document.querySelectorAll("a.explore-live").forEach(function (a) {
+  var frame = document.createElement("iframe");
+  frame.title = a.title;
+  frame.loading = "lazy";
+  frame.style.cssText = "display: block; width: 100%; min-width: 672px; max-width: 760px; margin: 0 auto; border: 0; height: " + a.dataset.height + "px;";
+  frame.src = a.href;
+  var box = document.createElement("div");                    // on a narrow screen the plot moves sideways
+  box.style.overflowX = "auto";
+  box.appendChild(frame);
+  var text = document.createElement("span");                  // the description, for screen readers
+  text.className = "visually-hidden";
+  text.textContent = a.firstElementChild.alt;
+  a.replaceWith(box, text);
+});
+</script>
+```
+
+The dashed line is the fit alone: 2 × the negative log-likelihood, shown as its change from the Ricker model.
+The black line is the score: the fit plus the penalty for the added parameters.
+Try these:
+
+- Follow the dashed line. It falls with every column, by 10.3 after ten columns: random numbers always make the fit look better.
+- Move the slider to 0. With no penalty, the lowest score belongs to the model with all ten columns of noise.
+- Move the slider up, one position at a time. From a penalty of 1.5, the lowest score belongs to the Ricker model with no noise, and 2 is the penalty of AIC.
+
+For other random numbers, run `explore_aic(dat, seed = 2)`: the fit alone still chooses all ten columns, and AIC still chooses none.
+
+::::::::::::::::::::::::::::::::::::::::::::::::::
 
 ## Recipe: An AIC Table
 
@@ -595,7 +647,7 @@ Always compare models with `aic_table()`: it checks the rows for you.
 
 ### Challenge 4: Your Turn: Upper Pitt River, Row 7 (12 minutes)
 
-Fit the four candidate models to Upper Pitt River, make the AIC table, and write row 7 of your report card under the code in `upper-pitt-river.R`, using the four rules.
+Fit the four candidate models to Upper Pitt River, make the AIC table, and write row 7 of your report card under the code in `upper-pitt-river.qmd`, using the four rules.
 Add the new models' checks to row 2.
 
 :::::::::::::::::::::::: hint
@@ -650,7 +702,8 @@ A difference of 6.2 is between 2 and 10, so we favour the random walk and check 
 Unlike Stellako, NPGO helps here: it lowers AIC by 5.6 against the Ricker, and its effect, 0.28 (95% confidence interval 0.09 to 0.48), excludes zero.
 AIC cannot tell us whether the random walk also forecasts better (row 8)."
 
-In `upper-pitt-river.R`, add this chunk as it is: it refits `ricker_pitt` and `walk_pitt` inside `models_pitt`, the named list that the capstone template uses too, and the two row comments go under it.
+In `upper-pitt-river.qmd`, add this chunk: it refits `ricker_pitt` and `walk_pitt` inside `models_pitt`, the named list that the capstone template uses too, and the two row lines go under it, with an empty line between them.
+Above its first line, put the lines of the covariate recipe that make `npgo` and `npgo_by_brood` (from `npgo <- read.csv(` to `select(brood_year, npgo)`), so that the document still runs when those two objects are not in your workspace.
 
 :::::::::::::::::::::::::
 

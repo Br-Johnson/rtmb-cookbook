@@ -30,7 +30,7 @@ After the workshop, learners will be able to:
 - **LO6 Compare.** Compare models fitted to the same rows with AIC, and state a choice using four written rules, including when AIC cannot decide.
 - **LO7 Forecast and test.** Produce a forecast with an 80% prediction interval, and score competing models against a naive benchmark on past years.
 
-These are seven objectives for about 11 hours of episodes.
+These are seven objectives for about 11.5 hours of episodes.
 A workshop can stop at two checkpoints and still be useful:
 
 - after [Episode 7](../episodes/07-residuals.Rmd) (LO1 to LO4 and the residual part of LO5, for one stock);
@@ -42,7 +42,7 @@ The end goal of the lesson is a model report card for one stock.
 It appears three times:
 
 - completed for Stellako in the [Introduction](../episodes/01-introduction.Rmd), as the target;
-- one row at a time for Upper Pitt River in the "Your Turn" challenges, which learners keep as code and row comments in `upper-pitt-river.R`, their own analysis script;
+- one row at a time for Upper Pitt River in the "Your Turn" challenges, which learners keep as code chunks and row lines in `upper-pitt-river.qmd`, their own Quarto document;
 - as a checklist in the [Capstone](../episodes/12-capstone.Rmd), where the "Done when..." column is the rubric.
 
 Table: The model report card, with Stellako as the worked example.
@@ -79,7 +79,7 @@ Table: Where each objective is assessed.
 | LO6 Compare | E02.C3, E09.C1, E09.C2, E09.C3, E09.C5, E10.C4 | row 7 (E09.C4) | 7 |
 | LO7 Forecast and test | E02.C4, E11.C1, E11.C2, E11.C3, E11.C5 | rows 8, 9 (E11.C4) | 8, 9, 10 |
 
-Episodes 1 to 11 have 50 challenges (two of them optional) in 585 minutes, 330 of them teaching: about one challenge every 7 minutes of teaching, plus a sticky-note checkpoint after every recipe ("Check it worked").
+Episodes 1 to 11 have 50 challenges (two of them optional) in 603 minutes, 330 of them teaching: about one challenge every 7 minutes of teaching, plus a sticky-note checkpoint after every recipe ("Check it worked").
 The capstone is one long applied assessment.
 
 ## Misconceptions and the Answer Plan

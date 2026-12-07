@@ -1,7 +1,7 @@
 ---
 title: "Fitting a Model and Checking the Fit"
 teaching: 30
-exercises: 25
+exercises: 28
 ---
 
 :::::::::::::::::::::::::::::::::::::::: questions
@@ -29,7 +29,7 @@ This episode opens steps 3 and 4 of the [Quick Start](02-quick-start.Rmd): fitti
 
 ### Run This Only If You Are Starting Here
 
-If you have followed along in `stellako.R`, you already have these objects: skip this chunk.
+If you have followed along in `stellako.qmd`, you already have these objects: skip this chunk.
 If you are starting here or have restarted R, run this chunk first.
 It needs `data/sockeye.csv` and `files/cookbook.R` in your project (see [Setup](../learners/setup.md)).
 
@@ -98,6 +98,56 @@ Read it one element at a time:
 
 `sdreport()` then measures how sharply the ground curves at the bottom.
 A narrow, steep bowl means the data pin the parameters down, and gives small [standard errors](../learners/reference.md#glossary); a wide, shallow bowl gives large ones.
+
+:::::::::::::::::::::::::::::::::::::::: callout
+
+### Explore: Watch the Hiker Walk Downhill (optional, 3 minutes)
+
+`explore_valley()` in [explore.R](files/explore.R) draws a map of the valley and stops `nlminb()` after 1 step, after 2 steps and so on, so that you can follow the hiker.
+It needs the plotly package and the file `files/explore.R` (see [Setup](../learners/setup.md)).
+Run these two lines in a new chunk of `stellako.qmd`:
+
+
+``` r
+source("files/explore.R")      # the interactive plots
+explore_valley(dat)
+```
+
+
+```{=html}
+<figure>
+<a class="explore-live" href="fig/04-fit-and-check-rendered-explore-valley.html" title="Interactive plot: the path of nlminb() on a map of the negative log-likelihood" data-height="650"><img src="fig/explore-valley.png" alt="Screenshot of an interactive plot with the title Step 0 of 14: negative log-likelihood 144.83. The axes are log_alpha, from 1.6 to 2.7, and log_Smax, from 3.7 to 5.2. Grey lines of equal score, 3 apart, curve around a cross at log_alpha 2.38 and log_Smax 4.81, the lowest spot. A large black dot, the optimiser, is at the starting values in the lower left, log_alpha 1.94 and log_Smax 4.00, about 16 lines from the cross. Under the plot, one slider has 15 positions, from step 0 to step 14, and is at 0." class="figure mx-auto d-block" style="width: 100%; max-width: 640px;"></a>
+<figcaption>The plot that <code>explore_valley(dat)</code> makes. It is live: try it here, or <a href="fig/04-fit-and-check-rendered-explore-valley.html">open it in its own page</a>.</figcaption>
+</figure>
+<script>
+document.querySelectorAll("a.explore-live").forEach(function (a) {
+  var frame = document.createElement("iframe");
+  frame.title = a.title;
+  frame.loading = "lazy";
+  frame.style.cssText = "display: block; width: 100%; min-width: 672px; max-width: 760px; margin: 0 auto; border: 0; height: " + a.dataset.height + "px;";
+  frame.src = a.href;
+  var box = document.createElement("div");                    // on a narrow screen the plot moves sideways
+  box.style.overflowX = "auto";
+  box.appendChild(frame);
+  var text = document.createElement("span");                  // the description, for screen readers
+  text.className = "visually-hidden";
+  text.textContent = a.firstElementChild.alt;
+  a.replaceWith(box, text);
+});
+</script>
+```
+
+Each grey line joins spots with the same score, as a contour line on a hiking map joins spots with the same height, and the cross marks the lowest spot.
+The model has three parameters and the map has two axes, so at each spot the map uses the sigma that fits best there.
+The title shows the score at the hiker's position.
+To start the hiker in another place, give the function other starting values: `explore_valley(dat, start = list(log_alpha = 3, log_Smax = 6, log_sigma = 0))` takes another path to the same lowest spot.
+Try these:
+
+- Move the slider to step 1. One step crosses most of the map, and the score falls from 144.83 to 115.67.
+- Move it to step 2. The dot hardly moves, but the score falls to 97.22: this step changes sigma, the parameter that the map does not show.
+- Move through steps 3 to 14. The steps get shorter and the score changes only from 96.90 to 96.13: near the bottom the ground is almost level, which is where `nlminb()` stops.
+
+::::::::::::::::::::::::::::::::::::::::::::::::::
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: instructor
 
@@ -819,12 +869,12 @@ All four checks are TRUE, and the estimates are the Ricker's: 2.38, 4.81 and -0.
 
 Fit the Ricker model to Upper Pitt River with `fit_model()`.
 Use the names `pitt`, `dat_pitt` and `ricker_pitt`, so that the Stellako objects stay as they are.
-Add the code to `upper-pitt-river.R` and record its checks in row 2 of your report card, as a comment line under it.
+Add the code to `upper-pitt-river.qmd` in a new chunk and record its checks in row 2 of your report card, as a row line under the chunk.
 Put up a green sticky note when `ricker_pitt$checks` shows four TRUE.
 
 :::::::::::::::::::::::: hint
 
-`pitt` and `dat_pitt` are in `upper-pitt-river.R` from Episode 3 (Challenge 5); if they are not in your workspace, run the script from the top.
+`pitt` and `dat_pitt` are in `upper-pitt-river.qmd` from Episode 3 (Challenge 5); if they are not in your workspace, run all its chunks.
 Then copy the line that fitted `ricker` above, `ricker <- fit_model(nll_ricker, start_ricker(dat), dat)`, and change `ricker` to `ricker_pitt` and each `dat` to `dat_pitt`.
 
 :::::::::::::::::::::::::
@@ -847,7 +897,7 @@ ricker_pitt$checks
 All four checks are TRUE, so the fit can be used.
 
 Row 2: "Ricker: all four checks TRUE." (Other models are added in Episodes 6 and 9.)
-In `upper-pitt-river.R`, add the two `ricker_pitt` lines (the first two lines of the chunk are already there from Episode 3), then the row comment `# Row 2 (fits usable): Ricker: all four checks TRUE.`
+In `upper-pitt-river.qmd`, add the two `ricker_pitt` lines in a new chunk (the first two lines of the solution are already there from Episode 3), then the row line `Row 2 (fits usable): Ricker: all four checks TRUE.`
 
 :::::::::::::::::::::::::
 
