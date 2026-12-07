@@ -408,7 +408,7 @@
       </div>
     </nav><main id="main-content" class="main-content"><div class="container lesson-content">
         <h1>Forecasting and Testing Forecasts</h1>
-        <p>Last updated on 2026-12-01 |
+        <p>Last updated on 2026-12-07 |
 
         <a href="https://github.com/Br-Johnson/rtmb-cookbook/edit/main/episodes/11-forecasting.Rmd" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
 
@@ -461,7 +461,7 @@ trust?</p>
 <div id="run-this-only-if-you-are-starting-here" class="callout-inner">
 <h3 class="callout-title">Run This Only If You Are Starting Here</h3>
 <div class="callout-content">
-<p>If you have followed along in <code>stellako.R</code>, you already
+<p>If you have followed along in <code>stellako.qmd</code>, you already
 have these objects: skip this chunk. If you are starting here or have
 restarted R, run this chunk first. It needs
 <code>data/sockeye.csv</code> and <code>files/cookbook.R</code> in your
@@ -1253,8 +1253,8 @@ time.</p>
 <p>For Upper Pitt River, run the hindcast from 2007 for the Ricker, the
 random walk and the benchmark, and score it. Then forecast from the
 random walk, with <code>S_new</code> set to the average spawners of the
-last four brood years. Add the code to <code>upper-pitt-river.R</code>
-and write rows 8 and 9 of your report card under it:</p>
+last four brood years. Add the code to <code>upper-pitt-river.qmd</code>
+in a new chunk and write rows 8 and 9 of your report card under it:</p>
 <ul><li>row 8: the bias, MAE, skill and 80% coverage of each model and the
 benchmark, in one or two sentences;</li>
 <li>row 9: the median and 80% prediction interval from the random walk,
@@ -1271,8 +1271,8 @@ with units and the word “median”.</li>
 <div id="collapseHint1" class="accordion-collapse collapse" aria-labelledby="headingHint1" data-bs-parent="#accordionHint1">
 <div class="accordion-body">
 <p><code>pitt</code>, <code>dat_pitt</code>, <code>ricker_pitt</code>
-and <code>walk_pitt</code> are in <code>upper-pitt-river.R</code>; run
-it from the top if they are not in your workspace. Then copy the
+and <code>walk_pitt</code> are in <code>upper-pitt-river.qmd</code>; run
+all its chunks if they are not in your workspace. Then copy the
 <code>hc &lt;- bind_rows(...)</code> chunk that ran the hindcast from
 2007 and change the names: <code>pitt</code> for <code>my_stock</code>,
 <code>ricker_pitt</code> and <code>walk_pitt</code> for
@@ -1363,10 +1363,11 @@ far too low.”</p>
 <p>Row 9: “From 5.3 thousand spawners, the random walk forecasts a
 median of 12 thousand recruits (80% prediction interval 4.4 to 35
 thousand).”</p>
-<p>In <code>upper-pitt-river.R</code>, add the lines from
-<code>hc_pitt &lt;- bind_rows(</code> on, then the two row comments.
-Your script now runs Upper Pitt River from the data to a tested
-forecast, which is what the capstone asks you to do for a new stock.</p>
+<p>In <code>upper-pitt-river.qmd</code>, add the lines from
+<code>hc_pitt &lt;- bind_rows(</code> on in a new chunk, then the two
+row lines, with an empty line between them. Your document now runs Upper
+Pitt River from the data to a tested forecast, which is what the
+capstone asks you to do for a new stock.</p>
 <p>Rows 7 and 8 agree only in part. AIC (row 7) prefers the random walk
 by 11.8, but the Ricker’s forecast errors were slightly smaller (mean
 absolute error 0.88 against 0.92): a lower AIC did not bring smaller
@@ -1656,8 +1657,8 @@ Links used on more than one page. Any page of the lesson can refer to these labe
   "url": "https://Br-Johnson.github.io/rtmb-cookbook/instructor/11-forecasting.html",
   "identifier": "https://Br-Johnson.github.io/rtmb-cookbook/instructor/11-forecasting.html",
   "dateCreated": "2026-11-19",
-  "dateModified": "2026-12-01",
-  "datePublished": "2026-12-01"
+  "dateModified": "2026-12-07",
+  "datePublished": "2026-12-07"
 }
 
   </script><script>

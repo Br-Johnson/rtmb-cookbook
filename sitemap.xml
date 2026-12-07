@@ -40,6 +40,9 @@
     <loc>https://Br-Johnson.github.io/rtmb-cookbook/404.html</loc>
   </url>
   <url>
+    <loc>https://Br-Johnson.github.io/rtmb-cookbook/AGENTS.html</loc>
+  </url>
+  <url>
     <loc>https://Br-Johnson.github.io/rtmb-cookbook/CODE_OF_CONDUCT.html</loc>
   </url>
   <url>
@@ -53,6 +56,24 @@
   </url>
   <url>
     <loc>https://Br-Johnson.github.io/rtmb-cookbook/citation.html</loc>
+  </url>
+  <url>
+    <loc>https://Br-Johnson.github.io/rtmb-cookbook/fig/03-likelihoods-rendered-explore-ricker.html</loc>
+  </url>
+  <url>
+    <loc>https://Br-Johnson.github.io/rtmb-cookbook/fig/04-fit-and-check-rendered-explore-valley.html</loc>
+  </url>
+  <url>
+    <loc>https://Br-Johnson.github.io/rtmb-cookbook/fig/05-uncertainty-rendered-explore-bands.html</loc>
+  </url>
+  <url>
+    <loc>https://Br-Johnson.github.io/rtmb-cookbook/fig/06-random-effects-rendered-explore-walk.html</loc>
+  </url>
+  <url>
+    <loc>https://Br-Johnson.github.io/rtmb-cookbook/fig/09-model-selection-rendered-explore-aic.html</loc>
+  </url>
+  <url>
+    <loc>https://Br-Johnson.github.io/rtmb-cookbook/fig/10-many-stocks-rendered-explore-shrink.html</loc>
   </url>
   <url>
     <loc>https://Br-Johnson.github.io/rtmb-cookbook/going-further.html</loc>
@@ -101,6 +122,9 @@
   </url>
   <url>
     <loc>https://Br-Johnson.github.io/rtmb-cookbook/instructor/404.html</loc>
+  </url>
+  <url>
+    <loc>https://Br-Johnson.github.io/rtmb-cookbook/instructor/AGENTS.html</loc>
   </url>
   <url>
     <loc>https://Br-Johnson.github.io/rtmb-cookbook/instructor/CODE_OF_CONDUCT.html</loc>

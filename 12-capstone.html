@@ -408,7 +408,7 @@
       </div>
     </nav><main id="main-content" class="main-content"><div class="container lesson-content">
         <h1>Capstone: A Model Report for a New Stock</h1>
-        <p>Last updated on 2026-12-01 |
+        <p>Last updated on 2026-12-07 |
 
         <a href="https://github.com/Br-Johnson/rtmb-cookbook/edit/main/episodes/12-capstone.Rmd" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
 
@@ -473,8 +473,8 @@ and <code>files/cookbook.R</code> (see <a href="index.html#setup">Setup</a>).</p
 1 to 10 of the report card with the template. This is your third pass
 over the workflow: the instructor showed it on Stellako, you repeated it
 on Upper Pitt River, and now you run it on your own. Your
-<code>upper-pitt-river.R</code> is a worked example of the template: the
-same steps in the same order, with the row comments as the report
+<code>upper-pitt-river.qmd</code> is a worked example of the template:
+the same steps in the same order, with the row lines as the report
 card.</p>
 <p>Choose one of these stocks, or use your own data:</p>
 <ul><li>
@@ -543,7 +543,9 @@ models (<code>ricker</code>, <code>bh</code>, <code>walk</code> and
 <li>the benchmark (C8);</li>
 <li>the model to forecast from (C9).</li>
 </ul><p>Replace a blank, run its section, and write the report-card row
-before you move on. The whole template runs in a few seconds.</p>
+before you move on. The template is an R script, not a Quarto document,
+so write each row under its section as a comment line that starts with
+<code>#</code>. The whole template runs in a few seconds.</p>
 <div class="codewrapper sourceCode" id="cb1">
 <h3 class="code-label">R<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
@@ -744,7 +746,7 @@ recipe to use.</p>
 <button class="accordion-button hint-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseHint1" aria-expanded="false" aria-controls="collapseHint1">
   <h4 class="accordion-header" id="headingHint1"> Give me a hint </h4>
 </button>
-<div id="collapseHint1" class="accordion-collapse collapse" data-bs-parent="#accordionHint1" aria-labelledby="headingHint1">
+<div id="collapseHint1" class="accordion-collapse collapse" aria-labelledby="headingHint1" data-bs-parent="#accordionHint1">
 <div class="accordion-body">
 <ul><li>The order of the template is the order of the episodes.</li>
 <li>If a check fails, work through <a href="troubleshooting.html">Troubleshooting</a>.</li>
@@ -761,7 +763,7 @@ recipe to use.</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution1" aria-expanded="false" aria-controls="collapseSolution1">
   <h4 class="accordion-header" id="headingSolution1"> Show me the solution </h4>
 </button>
-<div id="collapseSolution1" class="accordion-collapse collapse" data-bs-parent="#accordionSolution1" aria-labelledby="headingSolution1">
+<div id="collapseSolution1" class="accordion-collapse collapse" aria-labelledby="headingSolution1" data-bs-parent="#accordionSolution1">
 <div class="accordion-body">
 <p>Here is the template filled in for Late Stuart. The blanks, in the
 order they appear, are <code>"Late Stuart"</code>,
@@ -895,7 +897,7 @@ add it to your AIC table and hindcast.</p>
 <button class="accordion-button hint-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseHint2" aria-expanded="false" aria-controls="collapseHint2">
   <h4 class="accordion-header" id="headingHint2"> Give me a hint </h4>
 </button>
-<div id="collapseHint2" class="accordion-collapse collapse" data-bs-parent="#accordionHint2" aria-labelledby="headingHint2">
+<div id="collapseHint2" class="accordion-collapse collapse" aria-labelledby="headingHint2" data-bs-parent="#accordionHint2">
 <div class="accordion-body">
 <p>Start from <code>nll_walk</code> in <a href="files/cookbook.R">the
 finished recipe box (cookbook.R)</a>. Only the two lines that compute
@@ -913,7 +915,7 @@ random-walk entries of <code>start_walk()</code>.</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution2" aria-expanded="false" aria-controls="collapseSolution2">
   <h4 class="accordion-header" id="headingSolution2"> Show me the solution </h4>
 </button>
-<div id="collapseSolution2" class="accordion-collapse collapse" data-bs-parent="#accordionSolution2" aria-labelledby="headingSolution2">
+<div id="collapseSolution2" class="accordion-collapse collapse" aria-labelledby="headingSolution2" data-bs-parent="#accordionSolution2">
 <div class="accordion-body">
 <p>Add the new model to the list <code>models</code>, then rebuild the
 AIC table:</p>
@@ -1017,7 +1019,7 @@ AIC and the hindcast disagree, and why?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution3" aria-expanded="false" aria-controls="collapseSolution3">
   <h4 class="accordion-header" id="headingSolution3"> Show me the solution </h4>
 </button>
-<div id="collapseSolution3" class="accordion-collapse collapse" data-bs-parent="#accordionSolution3" aria-labelledby="headingSolution3">
+<div id="collapseSolution3" class="accordion-collapse collapse" aria-labelledby="headingSolution3" data-bs-parent="#accordionSolution3">
 <div class="accordion-body">
 <p>The share-out table for the five menu stocks:</p>
 <table style="width:99%;" class="table"><caption>Share-out answers for the five menu stocks.</caption>
@@ -1094,12 +1096,16 @@ a check fails or an error appears;</li>
 <li>
 <a href="going-further.html">Going Further</a>: the methods this
 lesson left out, and where to learn them.</li>
-</ul><p>Your <code>my-recipes.R</code> and <code>upper-pitt-river.R</code>
+</ul><p>Your <code>my-recipes.R</code> and <code>upper-pitt-river.qmd</code>
 are a template for your next analysis: copy the capstone template,
-change C1, and work down the rows. If you use Quarto, the same script
-works as a <code>.qmd</code> document: each section becomes a code chunk
-and each row comment becomes a paragraph, and rendering it gives a
-report with the code, the output and the plots in one file.</p>
+change C1, and work down the rows. To share
+<code>upper-pitt-river.qmd</code> as a report, render it (Ctrl+Shift+K;
+Cmd+Shift+K on a Mac): the result is one file with the code, the output,
+the plots and the report card. Rendering starts a new R session and runs
+the document from the top, which is why its first chunk loads the
+packages, the recipe box and the data. To keep your capstone as a Quarto
+document too, put each section of the template into a code chunk and
+write each row as a row line, without the <code>#</code>.</p>
 
 <div id="add-to-your-recipe-box" class="callout">
 <div class="callout-square">
@@ -1110,7 +1116,7 @@ report with the code, the output and the plots in one file.</p>
 <h3 class="callout-title">Add to Your Recipe Box</h3>
 <div class="callout-content">
 <p>Your recipe box is complete. Keep <code>my-recipes.R</code>,
-<code>upper-pitt-river.R</code> and the filled template for your next
+<code>upper-pitt-river.qmd</code> and the filled template for your next
 analysis. If you wrote <code>nll_bh_walk()</code> in Challenge 2, add it
 too. The finished box is <a href="files/cookbook.R">cookbook.R</a>.</p>
 </div>
@@ -1210,8 +1216,8 @@ Links used on more than one page. Any page of the lesson can refer to these labe
   "url": "https://Br-Johnson.github.io/rtmb-cookbook/12-capstone.html",
   "identifier": "https://Br-Johnson.github.io/rtmb-cookbook/12-capstone.html",
   "dateCreated": "2026-11-19",
-  "dateModified": "2026-12-01",
-  "datePublished": "2026-12-01"
+  "dateModified": "2026-12-07",
+  "datePublished": "2026-12-07"
 }
 
   </script><script>

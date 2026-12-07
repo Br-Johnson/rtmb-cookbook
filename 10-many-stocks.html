@@ -408,7 +408,7 @@
       </div>
     </nav><main id="main-content" class="main-content"><div class="container lesson-content">
         <h1>Many Stocks: Random Effects for Groups</h1>
-        <p>Last updated on 2026-12-01 |
+        <p>Last updated on 2026-12-07 |
 
         <a href="https://github.com/Br-Johnson/rtmb-cookbook/edit/main/episodes/10-many-stocks.Rmd" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
 
@@ -461,7 +461,7 @@ single-stock recipes.</p>
 <div id="run-this-only-if-you-are-starting-here" class="callout-inner">
 <h3 class="callout-title">Run This Only If You Are Starting Here</h3>
 <div class="callout-content">
-<p>If you have followed along in <code>stellako.R</code>, you already
+<p>If you have followed along in <code>stellako.qmd</code>, you already
 have these objects: skip this chunk. If you are starting here or have
 restarted R, run this chunk first. It needs
 <code>data/sockeye.csv</code>, <code>data/npgo.csv</code> and
@@ -644,7 +644,7 @@ Report the estimate, and say that its uncertainty is large.</p>
 <button class="accordion-button spoiler-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSpoiler1" aria-expanded="false" aria-controls="collapseSpoiler1">
   <h3 class="accordion-header" id="headingSpoiler1">  <div class="note-square"><i aria-hidden="true" class="callout-icon" data-feather="eye"></i></div> Going Further: A Profile Interval for sd_stock (optional) </h3>
 </button>
-<div id="collapseSpoiler1" class="accordion-collapse collapse" aria-labelledby="headingSpoiler1" data-bs-parent="#accordionSpoiler1">
+<div id="collapseSpoiler1" class="accordion-collapse collapse" data-bs-parent="#accordionSpoiler1" aria-labelledby="headingSpoiler1">
 <div class="accordion-body">
 <p>A profile interval refits the model with <code>log_sd_stock</code>
 held at many values in turn, and keeps the values whose <a href="reference.html#glossary">negative log-likelihood</a> is close to
@@ -704,7 +704,7 @@ are uncertain.</li>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution1" aria-expanded="false" aria-controls="collapseSolution1">
   <h4 class="accordion-header" id="headingSolution1"> Show me the solution </h4>
 </button>
-<div id="collapseSolution1" class="accordion-collapse collapse" aria-labelledby="headingSolution1" data-bs-parent="#accordionSolution1">
+<div id="collapseSolution1" class="accordion-collapse collapse" data-bs-parent="#accordionSolution1" aria-labelledby="headingSolution1">
 <div class="accordion-body">
 <p>The answer is (b).</p>
 <div class="codewrapper sourceCode" id="cb15">
@@ -812,18 +812,72 @@ close to the average, barely move (9.7 to 9.5). A stock’s estimate moves
 most when it is far from the average and its own data say little about
 it: few years, or a lot of scatter from year to year. The pooled model
 weighs each stock’s own data against what the other stocks suggest.</p>
+<div id="explore-hold-sd_stock-at-other-values-optional-3-minutes" class="callout">
+<div class="callout-square">
+<i class="callout-icon" data-feather="bell"></i>
+</div>
+<span class="callout-header">Callout</span>
+<div id="explore-hold-sd_stock-at-other-values-optional-3-minutes" class="callout-inner">
+<h3 class="callout-title">Explore: Hold sd_stock at Other Values
+(optional, 3 minutes)</h3>
+<div class="callout-content">
+<p>How far the arrows reach depends on one number: sd_stock, the
+standard deviation among stocks. <code>explore_shrink()</code> in <a href="files/explore.R">explore.R</a> fits the pooled model again with
+sd_stock held at each value on a slider: eight fits, in about a second.
+It needs the plotly package and the file <code>files/explore.R</code>
+(see <a href="index.html#setup">Setup</a>). Run these two lines in a new chunk
+of <code>stellako.qmd</code>:</p>
+<div class="codewrapper sourceCode" id="cb20">
+<h3 class="code-label">R<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw">source</span><span class="op">(</span><span class="st">"files/explore.R"</span><span class="op">)</span>      <span class="co"># the interactive plots</span></span>
+<span><span class="fu">explore_shrink</span><span class="op">(</span><span class="va">stocks</span>, <span class="va">shrink</span><span class="op">)</span></span></code></pre>
+</div>
+<figure><a class="explore-live" href="fig/10-many-stocks-rendered-explore-shrink.html" title="Interactive plot: the pooled productivity of 19 stocks with sd_stock held at the value on the slider" data-height="730"><img src="fig/explore-shrink.png" alt="Screenshot of an interactive plot with the title sd_stock held at 0.11: negative log-likelihood 1883.81 (the lowest). Productivity, in recruits per spawner, for 19 sockeye stocks, sorted from Scotch Creek at the bottom to Weaver Creek at the top. For each stock, a grey line joins an open circle, the estimate from its own data, between 6.4 and 15.7, to a black dot, its pooled estimate, between 8.6 and 10.5. A dashed vertical line marks the average stock at 9.5. Under the plot, one slider for sd_stock has eight positions from 0.01 to 2 and is at 0.11." class="figure mx-auto d-block figure" style="width: 100%; max-width: 640px;"></a>
+<figcaption>The plot that <code>explore_shrink(stocks, shrink)</code> makes. It is live: try it here, or <a href="fig/10-many-stocks-rendered-explore-shrink.html">open it in its own page</a>.</figcaption></figure><script>
+document.querySelectorAll("a.explore-live").forEach(function (a) {
+  var frame = document.createElement("iframe");
+  frame.title = a.title;
+  frame.loading = "lazy";
+  frame.style.cssText = "display: block; width: 100%; min-width: 672px; max-width: 760px; margin: 0 auto; border: 0; height: " + a.dataset.height + "px;";
+  frame.src = a.href;
+  var box = document.createElement("div");                    // on a narrow screen the plot moves sideways
+  box.style.overflowX = "auto";
+  box.appendChild(frame);
+  var text = document.createElement("span");                  // the description, for screen readers
+  text.className = "visually-hidden";
+  text.textContent = a.firstElementChild.alt;
+  a.replaceWith(box, text);
+});
+</script><p>For each stock, the open circle is the estimate from its own data,
+the black dot is the pooled estimate, and the dashed line is the average
+stock. The title shows the negative log-likelihood with sd_stock held at
+the slider’s value. Try these:</p>
+<ul><li>Move the slider to 0.01. Every black dot is on the dashed line, at
+9.4 recruits per spawner: with almost no differences allowed, all 19
+stocks get the same productivity.</li>
+<li>Move it to 2. Each black dot is on or near its open circle: with
+large differences allowed, each stock keeps the estimate from its own
+data. The score is 1915.99, 32 above the lowest, because the 19 stocks
+are much more alike than an sd_stock of 2 expects.</li>
+<li>Find the lowest score. It is 1883.81 at 0.11, the estimate: fitting
+sd_stock is how the data decide how much to pool.</li>
+</ul></div>
+</div>
+</div>
 <div id="accordionSpoiler2" class="accordion spoiler-accordion accordion-flush">
 <div class="accordion-item">
 <button class="accordion-button spoiler-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSpoiler2" aria-expanded="false" aria-controls="collapseSpoiler2">
   <h3 class="accordion-header" id="headingSpoiler2">  <div class="note-square"><i aria-hidden="true" class="callout-icon" data-feather="eye"></i></div> Does Pooling Always Win on AIC? (optional) </h3>
 </button>
-<div id="collapseSpoiler2" class="accordion-collapse collapse" aria-labelledby="headingSpoiler2" data-bs-parent="#accordionSpoiler2">
+<div id="collapseSpoiler2" class="accordion-collapse collapse" data-bs-parent="#accordionSpoiler2" aria-labelledby="headingSpoiler2">
 <div class="accordion-body">
 <p>The <a href="reference.html#glossary">Akaike information criterion
 (AIC)</a> from <a href="09-model-selection.html">Episode 9</a> can
 compare the 19 separate Ricker fits, added together, with the pooled
 model: both describe the same 1245 values of log(R/S).</p>
-<div class="codewrapper sourceCode" id="cb20">
+<div class="codewrapper sourceCode" id="cb21">
 <h3 class="code-label">R<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
 <pre class="downlit sourceCode r">
@@ -854,7 +908,7 @@ of every stock in that year.</p>
 <p><strong>Use it when:</strong> groups share good and bad years.</p>
 <p><strong>Ingredients:</strong> a year index, a second random
 effect.</p>
-<div class="codewrapper sourceCode" id="cb22">
+<div class="codewrapper sourceCode" id="cb23">
 <h3 class="code-label">R<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
 <pre class="downlit sourceCode r">
@@ -874,7 +928,7 @@ SD <code>exp(log_sd_year)</code>. <code>+ year_effect[year]</code> in
 stock productivities already carry the average level: a year effect only
 moves one year up or down for every stock. Both random effects are named
 in <code>random =</code>.</p>
-<div class="codewrapper sourceCode" id="cb23">
+<div class="codewrapper sourceCode" id="cb24">
 <h3 class="code-label">R<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
 <pre class="downlit sourceCode r">
@@ -889,7 +943,7 @@ in <code>random =</code>.</p>
 <pre class="output" tabindex="0"><code> finished      flat    curved finite_se
      TRUE      TRUE      TRUE      TRUE </code></pre>
 </div>
-<div class="codewrapper sourceCode" id="cb25">
+<div class="codewrapper sourceCode" id="cb26">
 <h3 class="code-label">R<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
 <pre class="downlit sourceCode r">
@@ -902,7 +956,7 @@ in <code>random =</code>.</p>
 1  sd_stock 0.191782 0.1090951 0.3371400
 2   sd_year 0.684012 0.5736984 0.8155372</code></pre>
 </div>
-<div class="codewrapper sourceCode" id="cb27">
+<div class="codewrapper sourceCode" id="cb28">
 <h3 class="code-label">R<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
 <pre class="downlit sourceCode r">
@@ -922,7 +976,7 @@ a decisive difference (over 10, by the third rule in Episode 9).
 sd_stock is larger than before (0.19 against 0.11): the year effects
 take up part of every stock’s yearly scatter, so the differences among
 stocks are easier to detect.</p>
-<div class="codewrapper sourceCode" id="cb29">
+<div class="codewrapper sourceCode" id="cb30">
 <h3 class="code-label">R<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
 <pre class="downlit sourceCode r">
@@ -966,10 +1020,10 @@ from about 15.6 recruits per spawner in 1980 to about 3.8 in 2021.</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution2" aria-expanded="false" aria-controls="collapseSolution2">
   <h4 class="accordion-header" id="headingSolution2"> Show me the solution </h4>
 </button>
-<div id="collapseSolution2" class="accordion-collapse collapse" aria-labelledby="headingSolution2" data-bs-parent="#accordionSolution2">
+<div id="collapseSolution2" class="accordion-collapse collapse" data-bs-parent="#accordionSolution2" aria-labelledby="headingSolution2">
 <div class="accordion-body">
 <p>“A Fraser-wide decline, with the same timing as Stellako’s.”</p>
-<div class="codewrapper sourceCode" id="cb30">
+<div class="codewrapper sourceCode" id="cb31">
 <h3 class="code-label">R<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
 <pre class="downlit sourceCode r">
@@ -994,7 +1048,7 @@ from about 15.6 recruits per spawner in 1980 to about 3.8 in 2021.</p>
 8   2010     -0.882
 9   2020     -0.0338</code></pre>
 </div>
-<div class="codewrapper sourceCode" id="cb32">
+<div class="codewrapper sourceCode" id="cb33">
 <h3 class="code-label">R<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
 <pre class="downlit sourceCode r">
@@ -1009,7 +1063,7 @@ from about 15.6 recruits per spawner in 1980 to about 3.8 in 2021.</p>
 3 year_effect -1.796083 -2.191328 -1.400839       2005
 4 year_effect -1.664678 -2.053478 -1.275878       2003</code></pre>
 </div>
-<div class="codewrapper sourceCode" id="cb34">
+<div class="codewrapper sourceCode" id="cb35">
 <h3 class="code-label">R<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
 <pre class="downlit sourceCode r">
@@ -1048,24 +1102,24 @@ fish enter the ocean, brood year + 2.</p>
 <p>Add NPGO at ocean entry to the model with year effects. Fill in the
 blanks, fit it, and compare its AIC with that of
 <code>stocks_years</code>.</p>
-<div class="codewrapper sourceCode" id="cb36">
+<div class="codewrapper sourceCode" id="cb37">
 <h3 class="code-label">R<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
-<pre class="sourceCode r" tabindex="0"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" tabindex="-1" aria-label="code-block-36-1"></a>all_stocks <span class="ot">&lt;-</span> <span class="fu">left_join</span>(all_stocks,</span>
-<span id="cb36-2"><a href="#cb36-2" tabindex="-1" aria-label="code-block-36-2"></a>                        npgo <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">brood_year =</span> year <span class="sc">-</span> <span class="dv">2</span>) <span class="sc">%&gt;%</span> <span class="fu">select</span>(brood_year, npgo),</span>
-<span id="cb36-3"><a href="#cb36-3" tabindex="-1" aria-label="code-block-36-3"></a>                        <span class="at">by =</span> <span class="st">"brood_year"</span>)</span>
-<span id="cb36-4"><a href="#cb36-4" tabindex="-1" aria-label="code-block-36-4"></a>all_dat<span class="sc">$</span>npgo <span class="ot">&lt;-</span> all_stocks<span class="sc">$</span>npgo</span>
-<span id="cb36-5"><a href="#cb36-5" tabindex="-1" aria-label="code-block-36-5"></a>nll_stocks_years_npgo <span class="ot">&lt;-</span> <span class="cf">function</span>(par, dat) {</span>
-<span id="cb36-6"><a href="#cb36-6" tabindex="-1" aria-label="code-block-36-6"></a>  <span class="fu">getAll</span>(par, dat)</span>
-<span id="cb36-7"><a href="#cb36-7" tabindex="-1" aria-label="code-block-36-7"></a>  logRS <span class="ot">&lt;-</span> <span class="fu">OBS</span>(logRS)</span>
-<span id="cb36-8"><a href="#cb36-8" tabindex="-1" aria-label="code-block-36-8"></a>  nll <span class="ot">&lt;-</span> <span class="sc">-</span><span class="fu">sum</span>(<span class="fu">dnorm</span>(log_alpha_stock, mean_log_alpha, <span class="fu">exp</span>(log_sd_stock), <span class="at">log =</span> <span class="cn">TRUE</span>))</span>
-<span id="cb36-9"><a href="#cb36-9" tabindex="-1" aria-label="code-block-36-9"></a>  nll <span class="ot">&lt;-</span> nll <span class="sc">-</span> <span class="fu">sum</span>(<span class="fu">dnorm</span>(year_effect, <span class="dv">0</span>, <span class="fu">exp</span>(log_sd_year), <span class="at">log =</span> <span class="cn">TRUE</span>))</span>
-<span id="cb36-10"><a href="#cb36-10" tabindex="-1" aria-label="code-block-36-10"></a>  mu  <span class="ot">&lt;-</span> log_alpha_stock[stock] <span class="sc">+</span> year_effect[year] <span class="sc">-</span> S <span class="sc">/</span> <span class="fu">exp</span>(log_Smax[stock]) <span class="sc">+</span> ___ <span class="sc">*</span> ___</span>
-<span id="cb36-11"><a href="#cb36-11" tabindex="-1" aria-label="code-block-36-11"></a>  nll <span class="sc">-</span> <span class="fu">sum</span>(<span class="fu">dnorm</span>(logRS, mu, <span class="fu">exp</span>(log_sigma[stock]), <span class="at">log =</span> <span class="cn">TRUE</span>))</span>
-<span id="cb36-12"><a href="#cb36-12" tabindex="-1" aria-label="code-block-36-12"></a>}</span>
-<span id="cb36-13"><a href="#cb36-13" tabindex="-1" aria-label="code-block-36-13"></a>stocks_years_npgo <span class="ot">&lt;-</span> <span class="fu">fit_model</span>(nll_stocks_years_npgo, <span class="fu">c</span>(par_years, <span class="fu">list</span>(<span class="at">b_npgo =</span> ___)), all_dat,</span>
-<span id="cb36-14"><a href="#cb36-14" tabindex="-1" aria-label="code-block-36-14"></a>                               <span class="at">random =</span> <span class="fu">c</span>(<span class="st">"log_alpha_stock"</span>, <span class="st">"year_effect"</span>))</span>
-<span id="cb36-15"><a href="#cb36-15" tabindex="-1" aria-label="code-block-36-15"></a><span class="fu">aic_table</span>(<span class="fu">list</span>(<span class="at">stocks_years =</span> stocks_years, <span class="at">stocks_years_npgo =</span> stocks_years_npgo))</span></code></pre>
+<pre class="sourceCode r" tabindex="0"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" tabindex="-1" aria-label="code-block-37-1"></a>all_stocks <span class="ot">&lt;-</span> <span class="fu">left_join</span>(all_stocks,</span>
+<span id="cb37-2"><a href="#cb37-2" tabindex="-1" aria-label="code-block-37-2"></a>                        npgo <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">brood_year =</span> year <span class="sc">-</span> <span class="dv">2</span>) <span class="sc">%&gt;%</span> <span class="fu">select</span>(brood_year, npgo),</span>
+<span id="cb37-3"><a href="#cb37-3" tabindex="-1" aria-label="code-block-37-3"></a>                        <span class="at">by =</span> <span class="st">"brood_year"</span>)</span>
+<span id="cb37-4"><a href="#cb37-4" tabindex="-1" aria-label="code-block-37-4"></a>all_dat<span class="sc">$</span>npgo <span class="ot">&lt;-</span> all_stocks<span class="sc">$</span>npgo</span>
+<span id="cb37-5"><a href="#cb37-5" tabindex="-1" aria-label="code-block-37-5"></a>nll_stocks_years_npgo <span class="ot">&lt;-</span> <span class="cf">function</span>(par, dat) {</span>
+<span id="cb37-6"><a href="#cb37-6" tabindex="-1" aria-label="code-block-37-6"></a>  <span class="fu">getAll</span>(par, dat)</span>
+<span id="cb37-7"><a href="#cb37-7" tabindex="-1" aria-label="code-block-37-7"></a>  logRS <span class="ot">&lt;-</span> <span class="fu">OBS</span>(logRS)</span>
+<span id="cb37-8"><a href="#cb37-8" tabindex="-1" aria-label="code-block-37-8"></a>  nll <span class="ot">&lt;-</span> <span class="sc">-</span><span class="fu">sum</span>(<span class="fu">dnorm</span>(log_alpha_stock, mean_log_alpha, <span class="fu">exp</span>(log_sd_stock), <span class="at">log =</span> <span class="cn">TRUE</span>))</span>
+<span id="cb37-9"><a href="#cb37-9" tabindex="-1" aria-label="code-block-37-9"></a>  nll <span class="ot">&lt;-</span> nll <span class="sc">-</span> <span class="fu">sum</span>(<span class="fu">dnorm</span>(year_effect, <span class="dv">0</span>, <span class="fu">exp</span>(log_sd_year), <span class="at">log =</span> <span class="cn">TRUE</span>))</span>
+<span id="cb37-10"><a href="#cb37-10" tabindex="-1" aria-label="code-block-37-10"></a>  mu  <span class="ot">&lt;-</span> log_alpha_stock[stock] <span class="sc">+</span> year_effect[year] <span class="sc">-</span> S <span class="sc">/</span> <span class="fu">exp</span>(log_Smax[stock]) <span class="sc">+</span> ___ <span class="sc">*</span> ___</span>
+<span id="cb37-11"><a href="#cb37-11" tabindex="-1" aria-label="code-block-37-11"></a>  nll <span class="sc">-</span> <span class="fu">sum</span>(<span class="fu">dnorm</span>(logRS, mu, <span class="fu">exp</span>(log_sigma[stock]), <span class="at">log =</span> <span class="cn">TRUE</span>))</span>
+<span id="cb37-12"><a href="#cb37-12" tabindex="-1" aria-label="code-block-37-12"></a>}</span>
+<span id="cb37-13"><a href="#cb37-13" tabindex="-1" aria-label="code-block-37-13"></a>stocks_years_npgo <span class="ot">&lt;-</span> <span class="fu">fit_model</span>(nll_stocks_years_npgo, <span class="fu">c</span>(par_years, <span class="fu">list</span>(<span class="at">b_npgo =</span> ___)), all_dat,</span>
+<span id="cb37-14"><a href="#cb37-14" tabindex="-1" aria-label="code-block-37-14"></a>                               <span class="at">random =</span> <span class="fu">c</span>(<span class="st">"log_alpha_stock"</span>, <span class="st">"year_effect"</span>))</span>
+<span id="cb37-15"><a href="#cb37-15" tabindex="-1" aria-label="code-block-37-15"></a><span class="fu">aic_table</span>(<span class="fu">list</span>(<span class="at">stocks_years =</span> stocks_years, <span class="at">stocks_years_npgo =</span> stocks_years_npgo))</span></code></pre>
 </div>
 </div>
 </div>
@@ -1075,11 +1129,11 @@ blanks, fit it, and compare its AIC with that of
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution3" aria-expanded="false" aria-controls="collapseSolution3">
   <h4 class="accordion-header" id="headingSolution3"> Show me the solution </h4>
 </button>
-<div id="collapseSolution3" class="accordion-collapse collapse" aria-labelledby="headingSolution3" data-bs-parent="#accordionSolution3">
+<div id="collapseSolution3" class="accordion-collapse collapse" data-bs-parent="#accordionSolution3" aria-labelledby="headingSolution3">
 <div class="accordion-body">
 <p>The blanks are <code>b_npgo * npgo</code> and <code>0</code>: a
 covariate’s effect starts at 0, no effect.</p>
-<div class="codewrapper sourceCode" id="cb37">
+<div class="codewrapper sourceCode" id="cb38">
 <h3 class="code-label">R<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
 <pre class="downlit sourceCode r">
@@ -1094,7 +1148,7 @@ covariate’s effect starts at 0, no effect.</p>
 </h3>
 <pre class="output" tabindex="0"><code>[1] 0</code></pre>
 </div>
-<div class="codewrapper sourceCode" id="cb39">
+<div class="codewrapper sourceCode" id="cb40">
 <h3 class="code-label">R<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
 <pre class="downlit sourceCode r">
@@ -1117,7 +1171,7 @@ covariate’s effect starts at 0, no effect.</p>
 1      stocks_years 41 3403.513      TRUE 0.0000000
 2 stocks_years_npgo 42 3404.085      TRUE 0.5727082</code></pre>
 </div>
-<div class="codewrapper sourceCode" id="cb41">
+<div class="codewrapper sourceCode" id="cb42">
 <h3 class="code-label">R<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
 <pre class="downlit sourceCode r">
@@ -1159,10 +1213,10 @@ Discuss in pairs.</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution4" aria-expanded="false" aria-controls="collapseSolution4">
   <h4 class="accordion-header" id="headingSolution4"> Show me the solution </h4>
 </button>
-<div id="collapseSolution4" class="accordion-collapse collapse" aria-labelledby="headingSolution4" data-bs-parent="#accordionSolution4">
+<div id="collapseSolution4" class="accordion-collapse collapse" data-bs-parent="#accordionSolution4" aria-labelledby="headingSolution4">
 <div class="accordion-body">
 <p>The model without year effects, fitted to the same rows:</p>
-<div class="codewrapper sourceCode" id="cb43">
+<div class="codewrapper sourceCode" id="cb44">
 <h3 class="code-label">R<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
 <pre class="downlit sourceCode r">
@@ -1184,7 +1238,7 @@ Discuss in pairs.</p>
 2 stocks_npgo 41 3831.609      TRUE  0.00000
 1      stocks 40 3847.620      TRUE 16.01091</code></pre>
 </div>
-<div class="codewrapper sourceCode" id="cb45">
+<div class="codewrapper sourceCode" id="cb46">
 <h3 class="code-label">R<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
 <pre class="downlit sourceCode r">
@@ -1196,7 +1250,7 @@ Discuss in pairs.</p>
 <pre class="output" tabindex="0"><code>  Estimate Std. Error
 0.12885135 0.03026176 </code></pre>
 </div>
-<div class="codewrapper sourceCode" id="cb47">
+<div class="codewrapper sourceCode" id="cb48">
 <h3 class="code-label">R<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
 <pre class="downlit sourceCode r">
@@ -1226,13 +1280,13 @@ before you trust a covariate comparison.</li>
 <button class="accordion-button spoiler-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSpoiler3" aria-expanded="false" aria-controls="collapseSpoiler3">
   <h3 class="accordion-header" id="headingSpoiler3">  <div class="note-square"><i aria-hidden="true" class="callout-icon" data-feather="eye"></i></div> Residuals for Many Stocks (optional) </h3>
 </button>
-<div id="collapseSpoiler3" class="accordion-collapse collapse" aria-labelledby="headingSpoiler3" data-bs-parent="#accordionSpoiler3">
+<div id="collapseSpoiler3" class="accordion-collapse collapse" data-bs-parent="#accordionSpoiler3" aria-labelledby="headingSpoiler3">
 <div class="accordion-body">
 <p>The <a href="reference.html#glossary">one-step-ahead residuals</a>
 from <a href="07-residuals.html">Episode 7</a> work for this model too.
 We compute them for all 1245 rows, then the <a href="reference.html#glossary">lag-1 correlation</a> within each stock
 (about 3 seconds).</p>
-<div class="codewrapper sourceCode" id="cb49">
+<div class="codewrapper sourceCode" id="cb50">
 <h3 class="code-label">R<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
 <pre class="downlit sourceCode r">
@@ -1372,8 +1426,8 @@ Links used on more than one page. Any page of the lesson can refer to these labe
   "url": "https://Br-Johnson.github.io/rtmb-cookbook/10-many-stocks.html",
   "identifier": "https://Br-Johnson.github.io/rtmb-cookbook/10-many-stocks.html",
   "dateCreated": "2026-11-19",
-  "dateModified": "2026-12-01",
-  "datePublished": "2026-12-01"
+  "dateModified": "2026-12-07",
+  "datePublished": "2026-12-07"
 }
 
   </script><script>

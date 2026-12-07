@@ -407,7 +407,7 @@
       </div>
     </nav><main id="main-content" class="main-content"><div class="container lesson-content">
         <h1>Introduction: Salmon, Spawners and Recruits</h1>
-        <p>Last updated on 2026-12-01 |
+        <p>Last updated on 2026-12-07 |
 
         <a href="https://github.com/Br-Johnson/rtmb-cookbook/edit/main/episodes/01-introduction.Rmd" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
 
@@ -898,13 +898,59 @@ its interval suggests.”</td>
 a tie), skill 0.76</td>
 </tr></tbody></table><p>In the capstone, the same table becomes a checklist that says when
 each row is done.</p>
-<p>Open <code>upper-pitt-river.R</code> in your project now (create an
-empty R script with that name if you do not have one). It is your own
-analysis script: in each episode, a “Your Turn” challenge adds the code
-for one step and a comment line that records the report-card row it
-produces, starting with Challenge 2. By Episode 11 it runs Upper Pitt
-River from the data to a tested forecast, and the capstone asks you to
-do the same for a new stock.</p>
+<p>Open <code>upper-pitt-river.qmd</code> in your project now (create an
+empty Quarto document with that name if you do not have one). It is your
+own analysis document: in each episode, a “Your Turn” challenge adds a
+code chunk for one step and a line of text, the row line, that records
+the report-card row it produces, starting with Challenge 2. By Episode
+11 it runs Upper Pitt River from the data to a tested forecast, and the
+capstone asks you to do the same for a new stock.</p>
+<div id="how-a-quarto-document-works" class="callout">
+<div class="callout-square">
+<i class="callout-icon" data-feather="bell"></i>
+</div>
+<span class="callout-header">Callout</span>
+<div id="how-a-quarto-document-works" class="callout-inner">
+<h3 class="callout-title">How a Quarto Document Works</h3>
+<div class="callout-content">
+<p>A Quarto document holds code and text in one file. Code goes into
+code chunks, and everything outside the chunks is text:</p>
+<pre class="text"><code>```{r}
+# the code for one step
+```
+
+Row 1 (data): the text of one report-card row.</code></pre>
+<ul><li>A chunk starts with the line <code>```{r}</code> and ends with the
+line <code>```</code>. Type the two lines, or insert an empty chunk with
+Ctrl+Alt+I in RStudio or Ctrl+Shift+I in Positron (on a Mac,
+Cmd+Option+I or Cmd+Shift+I).</li>
+<li>Run the code in a chunk as you do in a script: Ctrl+Enter runs the
+current line, and Ctrl+Alt+R runs all the chunks from the top (on a Mac,
+Cmd+Enter and Cmd+Option+R).</li>
+<li>Write each row line outside the chunks, with an empty line above it
+and below it. Do not start it with <code>#</code>: outside a chunk,
+<code>#</code> starts a heading.</li>
+</ul></div>
+</div>
+</div>
+<p>Make this the first chunk of <code>upper-pitt-river.qmd</code>, and
+run it:</p>
+<div class="codewrapper sourceCode" id="cb18">
+<h3 class="code-label">R<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw">library</span><span class="op">(</span><span class="va">RTMB</span><span class="op">)</span></span>
+<span><span class="kw">library</span><span class="op">(</span><span class="va">dplyr</span><span class="op">)</span></span>
+<span><span class="kw">library</span><span class="op">(</span><span class="va">ggplot2</span><span class="op">)</span></span>
+<span><span class="kw">source</span><span class="op">(</span><span class="st">"files/cookbook.R"</span><span class="op">)</span>        <span class="co"># the finished recipe box</span></span>
+<span><span class="va">sockeye</span> <span class="op">&lt;-</span> <span class="fu">read.csv</span><span class="op">(</span><span class="st">"data/sockeye.csv"</span><span class="op">)</span></span></code></pre>
+</div>
+<p>It loads the packages, the data and <code>files/cookbook.R</code>,
+the finished recipe box from <a href="index.html#setup">Setup</a>, which holds
+every function the lesson teaches. With this chunk first, the document
+runs from the top in a new R session: “run all the chunks” brings back
+every object after you restart R, and you can render the document as a
+report.</p>
 <div id="challenge-2-your-turn-upper-pitt-river-row-1-7-minutes" class="callout challenge">
 <div class="callout-square">
 <i class="callout-icon" data-feather="zap"></i>
@@ -917,10 +963,10 @@ do the same for a new stock.</p>
 <p>Make the log(R/S) against brood year plot for Upper Pitt River. Call
 its data frame <code>pitt</code>, so that <code>my_stock</code> stays
 Stellako. Describe in one sentence how log(R/S) changed after 2000.</p>
-<p>Then start your report card. In <code>upper-pitt-river.R</code>, keep
-the code you ran, then write row 1 under it as a comment line (starting
-with <code>#</code>): the first and last brood year, the number of
-years, and the range of spawners with units.</p>
+<p>Then start your report card. In <code>upper-pitt-river.qmd</code>,
+put the code you ran into a new code chunk below the first chunk, then
+write row 1 under the new chunk as a row line: the first and last brood
+year, the number of years, and the range of spawners with units.</p>
 </div>
 </div>
 </div>
@@ -946,7 +992,7 @@ years, and the range of spawners with units.</p>
 </button>
 <div id="collapseSolution2" class="accordion-collapse collapse" data-bs-parent="#accordionSolution2" aria-labelledby="headingSolution2">
 <div class="accordion-body">
-<div class="codewrapper sourceCode" id="cb17">
+<div class="codewrapper sourceCode" id="cb19">
 <h3 class="code-label">R<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
 <pre class="downlit sourceCode r">
@@ -959,7 +1005,7 @@ years, and the range of spawners with units.</p>
 <span>  <span class="fu">geom_point</span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">labs</span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Brood year"</span>, y <span class="op">=</span> <span class="st">"log(recruits per spawner)"</span><span class="op">)</span></span></code></pre>
 </div>
-<figure><img src="fig/01-introduction-rendered-ch2-solution-1.png" alt="Line and point plot of log recruits per spawner for Upper Pitt River against brood year, 1948 to 2021, with a dashed line at zero. Values move between about 0.4 and 3.5 until 2000 and are lower afterwards, between about minus 1.4 and 2.5, with nine years below zero." style="display: block; margin: auto;" class="figure mx-auto d-block"></figure><div class="codewrapper sourceCode" id="cb18">
+<figure><img src="fig/01-introduction-rendered-ch2-solution-1.png" alt="Line and point plot of log recruits per spawner for Upper Pitt River against brood year, 1948 to 2021, with a dashed line at zero. Values move between about 0.4 and 3.5 until 2000 and are lower afterwards, between about minus 1.4 and 2.5, with nine years below zero." style="display: block; margin: auto;" class="figure mx-auto d-block"></figure><div class="codewrapper sourceCode" id="cb20">
 <h3 class="code-label">R<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
 <pre class="downlit sourceCode r">
@@ -970,7 +1016,7 @@ years, and the range of spawners with units.</p>
 </h3>
 <pre class="output" tabindex="0"><code>[1] 1948 2021</code></pre>
 </div>
-<div class="codewrapper sourceCode" id="cb20">
+<div class="codewrapper sourceCode" id="cb22">
 <h3 class="code-label">R<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
 <pre class="downlit sourceCode r">
@@ -981,7 +1027,7 @@ years, and the range of spawners with units.</p>
 </h3>
 <pre class="output" tabindex="0"><code>[1] 74</code></pre>
 </div>
-<div class="codewrapper sourceCode" id="cb22">
+<div class="codewrapper sourceCode" id="cb24">
 <h3 class="code-label">R<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
 <pre class="downlit sourceCode r">
@@ -994,7 +1040,7 @@ years, and the range of spawners with units.</p>
 </div>
 <p>To put numbers on the change, reuse the period averages and count the
 years below zero:</p>
-<div class="codewrapper sourceCode" id="cb24">
+<div class="codewrapper sourceCode" id="cb26">
 <h3 class="code-label">R<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
 <pre class="downlit sourceCode r">
@@ -1021,9 +1067,9 @@ years below zero:</p>
 spawner) before 2000 and 0.52 (1.7) since, and nine of the 22 years
 since 2000 are below zero, meaning fewer recruits than spawners.</p>
 <p>Row 1: “Upper Pitt River, brood years 1948-2021, 74 years, spawners
-2.1 to 74.6 thousand.” In <code>upper-pitt-river.R</code>, below the
-code above, it reads
-<code># Row 1 (data): Upper Pitt River, brood years 1948-2021, 74 years, spawners 2.1 to 74.6 thousand.</code>
+2.1 to 74.6 thousand.” In <code>upper-pitt-river.qmd</code>, below the
+chunk with the code above, it reads
+<code>Row 1 (data): Upper Pitt River, brood years 1948-2021, 74 years, spawners 2.1 to 74.6 thousand.</code>
 Episode 3 adds the spawner count for the forecast to this row.</p>
 </div>
 </div>
@@ -1138,8 +1184,8 @@ Links used on more than one page. Any page of the lesson can refer to these labe
   "url": "https://Br-Johnson.github.io/rtmb-cookbook/01-introduction.html",
   "identifier": "https://Br-Johnson.github.io/rtmb-cookbook/01-introduction.html",
   "dateCreated": "2026-11-19",
-  "dateModified": "2026-12-01",
-  "datePublished": "2026-12-01"
+  "dateModified": "2026-12-07",
+  "datePublished": "2026-12-07"
 }
 
   </script><script>

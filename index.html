@@ -454,9 +454,9 @@ or any introductory R course, is enough.</p>
 </section><section><h2 class="section-heading" id="what-you-will-leave-with">What You Will Leave With<a class="anchor" aria-label="anchor" href="#what-you-will-leave-with"></a></h2>
 <hr class="half-width"><ul><li>Your own recipe box, <code>my-recipes.R</code>: every function the
 lesson teaches, typed by you.</li>
-<li>Your own analysis script, <code>upper-pitt-river.R</code>, built one
-step per episode from the data to a tested forecast, with the report
-card as its comment lines.</li>
+<li>Your own analysis document, <code>upper-pitt-river.qmd</code>: a
+Quarto document built one step per episode from the data to a tested
+forecast, with the report card as its text.</li>
 <li>A completed model report card for a stock you chose: data, fits,
 estimates, checks, model comparison and a tested forecast.</li>
 <li>A template for your next analysis: <a href="files/capstone-template.R">the capstone template
@@ -507,13 +507,16 @@ end, a short script tells you whether everything works.</p>
 <section><h2 class="section-heading" id="data-sets-and-files">Data Sets and Files<a class="anchor" aria-label="anchor" href="#data-sets-and-files"></a></h2>
 <hr class="half-width"><p>Make a project folder (an RStudio or Positron project) with two
 subfolders, <code>data/</code> and <code>files/</code>, and three empty
-scripts: <code>my-recipes.R</code> (your recipe box, the functions you
-write), <code>stellako.R</code> (the code you type along with the
-instructor) and <code>upper-pitt-river.R</code> (your own work from the
-“Your Turn” challenges, with the report card as comment lines). In
-RStudio, use File &gt; New Project &gt; New Directory &gt; New Project.
-In Positron, make a new folder and open it with File &gt; Open
-Folder.</p>
+files: one R script, <code>my-recipes.R</code> (your recipe box, the
+functions you write), and two Quarto documents,
+<code>stellako.qmd</code> (the code you type along with the instructor)
+and <code>upper-pitt-river.qmd</code> (your own work from the “Your
+Turn” challenges, with the report card as text between the code chunks).
+In RStudio, use File &gt; New Project &gt; New Directory &gt; New
+Project. In Positron, make a new folder and open it with File &gt; Open
+Folder. A Quarto document holds code and text in one file: to make an
+empty one, make a new text file and save it in the project folder with a
+name that ends in <code>.qmd</code>.</p>
 <p>To download a file, right-click its link and choose Save Link As (in
 Safari, Download Linked File), save it in the folder shown, and check
 that its name has not gained a <code>.txt</code> ending.</p>
@@ -523,7 +526,7 @@ that its name has not gained a <code>.txt</code> ending.</p>
 (sockeye.csv)</a>;</li>
 <li>
 <a href="data/npgo.csv">the ocean index data (npgo.csv)</a>.</li>
-</ul><p>Download these three R scripts into <code>files/</code>:</p>
+</ul><p>Download these four R scripts into <code>files/</code>:</p>
 <ul><li>
 <a href="files/quick-start.R">the Quick Start script
 (quick-start.R)</a>, the whole Quick Start in one file, if you fall
@@ -532,6 +535,10 @@ behind;</li>
 <a href="files/cookbook.R">the finished recipe box (cookbook.R)</a>,
 every function the lesson teaches, used to catch up at the start of each
 episode;</li>
+<li>
+<a href="files/explore.R">the interactive plots (explore.R)</a>, six
+plots with sliders for the optional Explore boxes in Episodes 3, 4, 5,
+6, 9 and 10;</li>
 <li>
 <a href="files/capstone-template.R">the capstone template
 (capstone-template.R)</a>, used on Day 2.</li>
@@ -543,10 +550,11 @@ episode;</li>
 |-- files/
 |   |-- capstone-template.R
 |   |-- cookbook.R
+|   |-- explore.R
 |   `-- quick-start.R
 |-- my-recipes.R
-|-- stellako.R
-`-- upper-pitt-river.R</code></pre>
+|-- stellako.qmd
+`-- upper-pitt-river.qmd</code></pre>
 <p>Every path in the lesson, such as
 <code>read.csv("data/sockeye.csv")</code>, assumes that R is running in
 this project folder.</p>
@@ -598,7 +606,7 @@ from Homebrew or conda;</li>
 <li>
 <a href="https://posit.co/download/rstudio-desktop/" class="external-link">RStudio
 Desktop</a> or <a href="https://positron.posit.co/" class="external-link">Positron</a>;</li>
-<li>the R packages RTMB, dplyr and ggplot2.</li>
+<li>the R packages RTMB, dplyr, ggplot2, rmarkdown and plotly.</li>
 </ul><p>CRAN keeps its ready-made Windows and macOS packages up to date only
 for the current version of R and the one before it. With an older R, you
 may get an old version of RTMB, or R may ask you to compile it. The
@@ -611,10 +619,13 @@ the Linux section below first):</p>
 <h3 class="code-label">R<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
 <pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu">install.packages</span><span class="op">(</span><span class="fu">c</span><span class="op">(</span><span class="st">"RTMB"</span>, <span class="st">"dplyr"</span>, <span class="st">"ggplot2"</span><span class="op">)</span><span class="op">)</span></span></code></pre>
+<code class="sourceCode R"><span><span class="fu">install.packages</span><span class="op">(</span><span class="fu">c</span><span class="op">(</span><span class="st">"RTMB"</span>, <span class="st">"dplyr"</span>, <span class="st">"ggplot2"</span>, <span class="st">"rmarkdown"</span>, <span class="st">"plotly"</span><span class="op">)</span><span class="op">)</span></span></code></pre>
 </div>
-<p>TMB is installed with RTMB. To find out which versions you have, run
-<code>R.version.string</code> and
+<p>TMB is installed with RTMB. RStudio needs rmarkdown to run the code
+in a Quarto document, and Quarto needs it to render one; Quarto itself
+comes with RStudio and Positron. The interactive plots in the optional
+Explore boxes need plotly; nothing else in the lesson uses it. To find
+out which versions you have, run <code>R.version.string</code> and
 <code>packageVersion("RTMB")</code>.</p>
 <div id="accordionSpoiler1" class="accordion spoiler-accordion accordion-flush">
 <div class="accordion-item">
@@ -841,8 +852,8 @@ Links used on more than one page. Any page of the lesson can refer to these labe
   "url": "https://Br-Johnson.github.io/rtmb-cookbook/index.html",
   "identifier": "https://Br-Johnson.github.io/rtmb-cookbook/index.html",
   "dateCreated": "2026-11-19",
-  "dateModified": "2026-12-01",
-  "datePublished": "2026-12-01"
+  "dateModified": "2026-12-07",
+  "datePublished": "2026-12-07"
 }
 
   </script><script>
